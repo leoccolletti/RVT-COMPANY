@@ -27,14 +27,29 @@
 .secBtn em{font-style:normal;color:var(--muted);font-weight:500;font-size:10.5px}
 .zones{display:flex;gap:6px;margin:8px 0 2px}.zones span{flex:1;font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:6px 7px;border-radius:8px;line-height:1.3}
 .z1{background:#F6E7CF;color:#8A5A12}.z2{background:#DCEBF7;color:#1F5D8F}
-#bar{left:50%;transform:translateX(-50%);bottom:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:calc(100vw - 36px)}
-#bar .grp{display:flex;gap:4px;align-items:center;padding:0 6px;border-right:1px solid var(--line)}#bar .grp:last-child{border-right:0}
-button,select,.tg{font:700 11px/1 inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+#bar{left:50%;transform:translateX(-50%);bottom:16px;z-index:20;padding:8px 10px;display:flex;flex-wrap:nowrap;gap:7px;align-items:center;justify-content:center;max-width:calc(100vw - 36px);overflow:visible;border-radius:15px}
+#bar .grp{display:flex;gap:4px;align-items:center;padding:0 4px;border-right:1px solid var(--line)}
+#bar .view-modes button{padding:9px 12px;font-size:11px}
+button,select,.tg{font:700 11px/1.2 inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 10px;cursor:pointer;white-space:nowrap}
 button:hover,select:hover,.tg:hover{border-color:rgba(47,94,140,.55)}button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 button.chip{padding:8px 9px;min-width:30px}
-.tg{display:flex;align-items:center;gap:6px}.tg input{accent-color:#2F5E8C;margin:0}
-#exportPng{background:var(--gold);border-color:var(--gold);color:#13263A}
-select{max-width:220px}
+.tg{display:flex;align-items:center;gap:8px;padding:8px 9px;border-color:rgba(19,38,58,.08);background:#fff}.tg input{accent-color:#2F5E8C;margin:0}
+.toolbar-menu-group{position:relative;display:flex;align-items:center;padding:0 2px}
+.toolbar-menu-group + .toolbar-menu-group{border-left:1px solid var(--line);padding-left:8px}
+.toolbar-menu-trigger{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:10px;background:#EEF2F5;border-color:transparent;color:#20354A;font-size:11px;font-weight:800;transition:background .18s,border-color .18s,box-shadow .18s}
+.toolbar-menu-trigger:hover,.toolbar-menu-trigger[aria-expanded="true"]{background:#E3EAF0;border-color:rgba(47,94,140,.2);box-shadow:0 3px 10px rgba(14,27,42,.06)}
+.toolbar-menu-trigger .chevron{font-size:12px;color:#738294;transition:transform .18s}
+.toolbar-menu-trigger[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.toolbar-popover{display:none;position:absolute;bottom:calc(100% + 12px);z-index:40;padding:12px;border:1px solid rgba(255,255,255,.9);border-radius:14px;background:rgba(249,251,252,.97);box-shadow:0 18px 44px rgba(14,27,42,.2);backdrop-filter:blur(14px);animation:toolbarPopoverIn .16s ease both}
+.toolbar-popover.open{display:block}
+@keyframes toolbarPopoverIn{from{opacity:0}to{opacity:1}}
+.popover-title{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#738294;font-weight:900;margin:1px 2px 10px}
+.sectors-popover{left:0;width:282px}.sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sector-grid button{font-size:10.5px;text-align:left;padding:9px 8px;white-space:normal;background:#fff;border-color:rgba(19,38,58,.09)}
+.sector-grid button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.layers-popover{left:0;width:196px}.layer-options{display:grid;gap:6px}
+.equipment-popover{right:0;width:286px}.equipment-popover select{width:100%;max-width:none;padding:10px 11px;background:#fff}
+#infoWrap{right:18px;top:18px;width:330px;max-height:calc(100vh - 110px);overflow:auto;padding:16px 16px 14px;transition:transform .25s}
 #infoWrap{right:18px;top:18px;width:330px;max-height:calc(100vh - 110px);overflow:auto;padding:16px 16px 14px;transition:transform .25s}
 body:not(.panel-open) #infoWrap{transform:translateX(calc(100% + 30px))}
 #closeInfo{position:fixed;right:18px;top:18px;z-index:5;width:36px;height:36px;padding:0;border-radius:50%;font-size:16px;box-shadow:0 6px 18px rgba(14,27,42,.18)}
@@ -48,7 +63,18 @@ dl{display:grid;grid-template-columns:112px 1fr;gap:7px 10px;margin:0 0 10px;fon
 #help{position:fixed;left:18px;bottom:18px;font-size:10.5px;color:#43505E;background:rgba(255,255,255,.75);padding:7px 10px;border-radius:9px}
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;z-index:50}
 @media(max-width:1100px){#brand{width:250px}#brand p{display:none}#help{display:none}}
-@media(max-width:760px){#brand{top:10px;left:10px;width:calc(100vw - 20px);padding:10px}#secList,.zones{display:none}#infoWrap{top:auto;bottom:150px;right:10px;left:10px;width:auto;max-height:40vh}body.panel-open #closeInfo{right:18px;top:auto;bottom:calc(40vh + 160px)}#bar{bottom:8px;max-height:130px;overflow:auto}.lbl.room{display:none!important}}
+@media(max-width:760px){
+  #brand{top:10px;left:10px;width:calc(100vw - 20px);padding:10px}#secList,.zones{display:none}
+  #infoWrap{top:auto;bottom:150px;right:10px;left:10px;width:auto;max-height:40vh}
+  body.panel-open #closeInfo{right:18px;top:auto;bottom:calc(40vh + 160px)}
+  #bar{left:8px;right:8px;bottom:8px;transform:none;width:auto;max-width:none;flex-wrap:wrap;overflow:visible;padding:7px;gap:5px}
+  #bar .view-modes{width:100%;justify-content:center;border-right:0;padding-bottom:5px;border-bottom:1px solid var(--line)}
+  #bar .view-modes button{padding:8px 10px;font-size:10px}
+  #bar .toolbar-menu-group{flex:1;justify-content:center;padding:0}
+  .toolbar-menu-trigger{padding:8px 10px;justify-content:center;width:100%;font-size:10px}
+  .toolbar-popover{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(300px,calc(100vw - 24px));}
+  .lbl.room{display:none!important}
+}
 </style>
 <style id="rvtCinemaUnifiedIntro">
   /* Abertura em uma única tomada: a fotografia permanece e o mapa entra como apoio discreto. */
@@ -1145,6 +1171,866 @@ dl{display:grid;grid-template-columns:112px 1fr;gap:7px 10px;margin:0 0 10px;fon
     padding-bottom:10px!important;
   }
 </style>
+
+<style id="rvtScene2TwinMapsCentered">
+  /* Cena 2: os dois mapas ficam como um conjunto centralizado, lado a lado e sem sobreposição. */
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-layout{
+    width:min(1080px,88vw)!important;
+    left:50%!important;
+    transform:translate(-50%,-50%)!important;
+    justify-content:center!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator{
+    left:0!important;
+    width:44%!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-label,
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator-caption{
+    left:5%!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge{
+    left:43.5%!important;
+    width:8%!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card{
+    left:51.5%!important;
+    width:48%!important;
+    max-width:590px!important;
+  }
+  @media(max-width:1000px){
+    #rvtCinemaExternal[data-visual="intro"] .rvt-geo-layout{
+      width:94vw!important;
+      height:44vh!important;
+      left:50%!important;
+      top:50%!important;
+      transform:translate(-50%,-50%)!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator{
+      left:0!important;width:43%!important;height:32vh!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-sp-outline{
+      width:100%!important;height:29vh!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge{
+      left:42.5%!important;width:8%!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card{
+      left:51%!important;width:49%!important;max-width:none!important;
+    }
+  }
+  @media(max-width:760px){
+    #rvtCinemaExternal[data-visual="intro"] .rvt-geo-layout{
+      top:51%!important;width:96vw!important;height:39vh!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator{
+      left:0!important;width:42%!important;height:29vh!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-sp-outline{
+      top:18px!important;height:26vh!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge{
+      left:41.5%!important;top:34%!important;width:9%!important;height:22%!important;
+    }
+    #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card{
+      left:51%!important;top:50%!important;width:48.5%!important;max-width:none!important;padding:5px!important;
+    }
+  }
+</style>
+
+<style id="rvtMobileOnlyResponsive">
+/*
+  Ajustes exclusivos para celulares com tela sensível ao toque.
+  Em computadores, notebooks e janelas desktop, estas regras não se aplicam.
+*/
+@media screen and (max-width: 760px) and (hover: none) and (pointer: coarse) {
+  html, body { width:100%; height:100%; min-height:100%; overflow:hidden; overscroll-behavior:none; }
+  #stage, #labels { inset:0; width:100vw; height:100dvh; }
+  #stage canvas { display:block; width:100%!important; height:100%!important; touch-action:none; }
+
+  /* Cabeçalho compacto: deixa o centro da tela livre para a fábrica. */
+  #brand {
+    top:10px!important; left:10px!important; right:auto!important;
+    width:min(56vw,220px)!important; max-width:calc(100vw - 68px)!important;
+    padding:8px 10px!important; border-radius:13px!important; z-index:24!important;
+  }
+  #brand .rvt-main-brand { gap:5px!important; }
+  #brand .rvt-main-wordmark { width:clamp(112px,34vw,142px)!important; max-width:100%!important; }
+  #brand .rvt-main-brand .sub { font-size:7px!important; letter-spacing:.12em!important; }
+  #brand p, #brand .zones, #brand #secList, #help { display:none!important; }
+
+  /* O botão de informação permanece acessível mesmo depois de a ajuda recolher. */
+  body:not(.rvt-cinema-mode) #closeInfo {
+    display:grid!important; place-items:center!important;
+    position:fixed!important; top:10px!important; right:10px!important; left:auto!important; bottom:auto!important;
+    width:42px!important; height:42px!important; padding:0!important;
+    z-index:42!important; visibility:visible!important; opacity:1!important;
+    border-radius:50%!important; background:rgba(250,252,253,.97)!important;
+    color:#14283d!important; font-size:17px!important;
+    box-shadow:0 7px 20px rgba(8,20,32,.24)!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.panel-open #closeInfo { top:10px!important; right:10px!important; left:auto!important; bottom:auto!important; }
+  #infoWrap {
+    top:auto!important; left:10px!important; right:10px!important;
+    bottom:calc(116px + env(safe-area-inset-bottom))!important;
+    width:auto!important; max-height:42vh!important; max-height:min(42dvh,350px)!important;
+    padding:13px 13px 12px!important; overflow-y:auto!important;
+    z-index:38!important; border-radius:15px!important;
+    transform:translateX(calc(100% + 24px))!important;
+    transition:transform .24s ease, opacity .24s ease!important;
+    opacity:0!important; pointer-events:none!important;
+  }
+  body.panel-open #infoWrap {
+    transform:translateX(0)!important; opacity:1!important; pointer-events:auto!important;
+  }
+  #info h2 { font-size:15px!important; margin-bottom:8px!important; }
+  #info .muted { font-size:10.5px!important; line-height:1.42!important; }
+  #info dl { grid-template-columns:minmax(70px,auto) minmax(0,1fr)!important; gap:6px 8px!important; font-size:10.5px!important; }
+  #info dd { overflow-wrap:anywhere; }
+
+  /* Dock de navegação em duas linhas: vistas em cima, menus embaixo. */
+  #bar {
+    position:fixed!important; left:8px!important; right:8px!important;
+    bottom:calc(7px + env(safe-area-inset-bottom))!important;
+    transform:none!important; width:auto!important; max-width:none!important;
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch!important; justify-content:stretch!important;
+    gap:6px!important; padding:7px!important; overflow:visible!important;
+    border-radius:16px!important; z-index:40!important;
+    background:rgba(249,251,252,.96)!important;
+    box-shadow:0 10px 28px rgba(14,27,42,.2)!important;
+    backdrop-filter:blur(14px)!important;
+  }
+  #bar .view-modes {
+    grid-column:1/-1!important; width:100%!important;
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important; padding:0 0 6px!important;
+    border:0!important; border-bottom:1px solid var(--line)!important;
+  }
+  #bar .view-modes button {
+    width:100%!important; min-width:0!important; min-height:42px!important;
+    padding:8px 4px!important; font-size:10px!important;
+    white-space:normal!important; line-height:1.15!important;
+  }
+  #bar .toolbar-menu-group {
+    width:100%!important; min-width:0!important; flex:initial!important;
+    justify-content:stretch!important; padding:0!important; border:0!important;
+  }
+  #bar .toolbar-menu-trigger {
+    width:100%!important; min-width:0!important; min-height:42px!important;
+    justify-content:center!important; gap:4px!important; padding:7px 3px!important;
+    font-size:9px!important; white-space:normal!important; line-height:1.12!important;
+    border-radius:10px!important; background:#eef2f5!important;
+  }
+  #bar .toolbar-menu-trigger .chevron { font-size:9px!important; }
+  .toolbar-popover {
+    position:fixed!important; left:12px!important; right:12px!important;
+    bottom:calc(116px + env(safe-area-inset-bottom))!important;
+    top:auto!important; width:auto!important; max-width:none!important;
+    max-height:42vh!important; max-height:min(42dvh,340px)!important; overflow-y:auto!important;
+    transform:none!important; z-index:65!important;
+    padding:11px!important; border-radius:14px!important;
+  }
+  .sectors-popover, .layers-popover, .equipment-popover {
+    left:12px!important; right:12px!important; width:auto!important;
+  }
+  .sector-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:7px!important; }
+  .sector-grid button { min-height:42px!important; padding:9px 8px!important; font-size:10.5px!important; }
+  .layer-options { gap:7px!important; }
+  .layer-options .tg { min-height:42px!important; padding:9px 11px!important; font-size:11px!important; }
+  .equipment-popover select, #eqSelect { min-height:44px!important; width:100%!important; font-size:12px!important; }
+
+  /* Etiquetas 3D legíveis sem poluir a tela do telefone. */
+  .lbl.sec { font-size:10px!important; gap:4px!important; padding:2px 7px 2px 2px!important; }
+  .lbl.sec b { width:18px!important; height:18px!important; font-size:10px!important; }
+  .lbl.sec i { font-size:8.5px!important; }
+  .lbl.eq { font-size:8px!important; padding:2px 5px!important; }
+  .lbl.room { display:none!important; }
+
+  /* Botão da introdução fica acima do dock, sem cobrir os controles. */
+  #rvtCinemaLaunch {
+    right:10px!important; bottom:calc(119px + env(safe-area-inset-bottom))!important;
+    max-width:calc(100vw - 24px)!important; padding:10px 12px!important;
+    font-size:9.5px!important;
+  }
+
+  /* Controles da apresentação cinematográfica com áreas de toque maiores. */
+  #rvtCinemaControls {
+    left:8px!important; right:8px!important; bottom:calc(7px + env(safe-area-inset-bottom))!important;
+    width:auto!important; max-height:36dvh!important; overflow-y:auto!important;
+    padding:9px!important; border-radius:13px!important;
+  }
+  #rvtCinemaControls .head { display:grid!important; grid-template-columns:minmax(0,1fr) auto!important; gap:5px 8px!important; margin-bottom:7px!important; }
+  #rvtCinemaControls .head strong { font-size:9px!important; letter-spacing:.1em!important; }
+  #rvtCinemaStatus { grid-column:1/-1!important; grid-row:2!important; font-size:9px!important; }
+  #rvtCinemaTimecode { grid-column:2!important; grid-row:1!important; font-size:9px!important; }
+  #rvtCinemaProgress { margin-bottom:8px!important; }
+  #rvtCinemaControls .actions { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:6px!important; }
+  #rvtCinemaControls .actions>button { min-width:0!important; min-height:40px!important; padding:8px 4px!important; font-size:9px!important; white-space:normal!important; }
+  #rvtCinemaControls .solo { grid-column:1/-1!important; display:grid!important; grid-template-columns:minmax(0,1fr) auto!important; width:100%!important; margin:0!important; gap:6px!important; }
+  #rvtCinemaControls .solo select { width:100%!important; min-width:0!important; min-height:40px!important; font-size:10px!important; }
+  #rvtCinemaControls .solo button { min-height:40px!important; padding:8px 10px!important; font-size:9px!important; }
+  #rvtCinemaControls .hint { display:none!important; }
+
+  /* Na localização, os mapas ficam empilhados para continuarem legíveis no telefone. */
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-heading {
+    top:10%!important; width:94vw!important; left:50%!important;
+    transform:translateX(-50%)!important; text-align:center!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-heading h2 { font-size:21px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-heading p { font-size:9px!important; margin-top:4px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-layout {
+    display:flex!important; flex-direction:column!important; align-items:stretch!important;
+    justify-content:center!important; gap:5px!important;
+    left:50%!important; top:47%!important; transform:translate(-50%,12px)!important;
+    width:calc(100vw - 26px)!important; height:48dvh!important; max-height:390px!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"].rvt-location-reveal .rvt-geo-layout {
+    transform:translate(-50%,0)!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator {
+    position:relative!important; left:auto!important; top:auto!important; transform:none!important;
+    flex:0 0 82px!important; width:100%!important; height:82px!important; min-height:82px!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-label { left:8px!important; top:0!important; font-size:7px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-outline {
+    left:50%!important; top:10px!important; transform:translateX(-50%)!important;
+    width:150px!important; height:70px!important; max-height:none!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-abbrev { font-size:58px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-city-label { font-size:10px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-city-sub { font-size:7px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator-caption { display:none!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge {
+    position:relative!important; left:auto!important; top:auto!important;
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    width:100%!important; height:18px!important; flex:0 0 18px!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge svg { display:none!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge span {
+    position:static!important; display:block!important; transform:none!important;
+    font-size:7px!important; letter-spacing:.12em!important; padding:2px 8px!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card {
+    position:relative!important; left:auto!important; top:auto!important;
+    flex:1 1 auto!important; width:100%!important; max-width:none!important;
+    min-height:0!important; margin:0!important; padding:6px!important;
+    transform:scale(.985)!important; border-radius:9px!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"].rvt-location-reveal .rvt-region-map-card { transform:scale(1)!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-head { padding:2px 3px 5px!important; font-size:7px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card img {
+    width:100%!important; height:26vh!important; height:min(26dvh,210px)!important; max-height:210px!important;
+    aspect-ratio:1485/1130!important; object-fit:contain!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card figcaption { display:none!important; }
+}
+
+/* Celular em orientação horizontal: barra em uma linha e mais área para o modelo. */
+@media screen and (max-height: 560px) and (hover: none) and (pointer: coarse) {
+  #brand { top:7px!important; left:8px!important; width:180px!important; max-width:36vw!important; padding:6px 8px!important; }
+  #brand .rvt-main-wordmark { width:118px!important; }
+  #closeInfo { top:7px!important; right:8px!important; width:38px!important; height:38px!important; }
+  #infoWrap { top:54px!important; bottom:62px!important; left:auto!important; right:8px!important; width:min(340px,48vw)!important; max-height:none!important; }
+  #bar {
+    left:8px!important; right:8px!important; bottom:calc(5px + env(safe-area-inset-bottom))!important;
+    display:flex!important; flex-wrap:nowrap!important; gap:4px!important; padding:5px!important;
+  }
+  #bar .view-modes { display:flex!important; flex:0 0 auto!important; width:auto!important; gap:3px!important; padding:0 5px 0 0!important; border:0!important; }
+  #bar .view-modes button { min-height:36px!important; padding:6px 7px!important; font-size:9px!important; }
+  #bar .toolbar-menu-group { flex:1 1 0!important; width:auto!important; }
+  #bar .toolbar-menu-trigger { min-height:36px!important; padding:5px 3px!important; font-size:8px!important; }
+  .toolbar-popover { bottom:calc(54px + env(safe-area-inset-bottom))!important; max-height:62dvh!important; }
+  #rvtCinemaLaunch { bottom:calc(54px + env(safe-area-inset-bottom))!important; }
+  #rvtCinemaControls { max-height:46dvh!important; }
+  #rvtCinemaControls .hint { display:none!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-heading { top:7%!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-layout {
+    top:50%!important; width:92vw!important; height:67dvh!important; max-height:320px!important;
+    flex-direction:row!important; align-items:center!important; gap:8px!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-locator { flex:0 0 36%!important; width:36%!important; height:100%!important; min-height:0!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-outline { width:100px!important; height:100px!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge { display:none!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card { flex:1 1 auto!important; width:auto!important; }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card img { height:48dvh!important; max-height:235px!important; }
+}
+</style>
+
+
+<style id="rvtMobileVisualPolish">
+  /* Na abertura, removemos os rótulos de estado/cena que ficavam acima do player. */
+  #rvtCinemaLayer:has(#rvtCinemaExternal[data-visual="intro"]:not([hidden])) #rvtCinemaCaption,
+  #rvtCinemaLayer:has(#rvtCinemaExternal[data-visual="intro"]:not([hidden])) #rvtCinemaControls .head {
+    display:none!important;
+  }
+
+  /* Cartão-resumo da fábrica com a mesma superfície clara do menu principal. */
+  #brand {
+    background:rgba(249,251,252,.96)!important;
+    border:1px solid rgba(255,255,255,.94)!important;
+    color:#13263A!important;
+    box-shadow:0 12px 34px rgba(14,27,42,.16)!important;
+  }
+  #brand .rvt-main-brand {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    gap:6px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #brand .rvt-main-wordmark {
+    display:block!important;
+    width:160px!important;
+    max-width:100%!important;
+    height:auto!important;
+    object-fit:contain!important;
+    object-position:left center!important;
+    margin:0!important;
+  }
+  #brand .rvt-main-brand .sub {
+    display:block!important;
+    max-width:100%!important;
+    margin:0!important;
+    color:#B38A45!important;
+    text-align:left!important;
+    font-size:9px!important;
+    line-height:1.3!important;
+    letter-spacing:.14em!important;
+    white-space:normal!important;
+  }
+  #brand p {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:10px 0 9px!important;
+    padding:0!important;
+    color:#617286!important;
+    text-align:left!important;
+    text-indent:0!important;
+    line-height:1.45!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    hyphens:auto!important;
+  }
+  #brand .zones {
+    display:flex!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    gap:7px!important;
+    margin:8px 0 5px!important;
+  }
+  #brand .zones span {
+    display:block!important;
+    flex:1 1 0!important;
+    min-width:0!important;
+    padding:7px 8px!important;
+    text-align:left!important;
+    line-height:1.3!important;
+    white-space:normal!important;
+  }
+  #brand #secList {
+    display:block!important;
+    width:100%!important;
+    margin:5px 0 0!important;
+    padding:0!important;
+  }
+  #brand #secList .secBtn {
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr) auto!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    gap:8px!important;
+    width:100%!important;
+    min-height:32px!important;
+    padding:4px 5px!important;
+    text-align:left!important;
+  }
+  #brand #secList .secBtn span {
+    min-width:0!important;
+    text-align:left!important;
+    line-height:1.22!important;
+    white-space:normal!important;
+  }
+  #brand #secList .secBtn em {
+    margin:0 0 0 6px!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+    font-variant-numeric:tabular-nums!important;
+  }
+
+  /* As linhas de zoom começam no marcador e terminam junto à borda do mapa regional. */
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge {
+    left:36.8%!important;
+    top:31%!important;
+    width:14.7%!important;
+    height:31%!important;
+    z-index:3!important;
+    pointer-events:none!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge svg {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    overflow:visible!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge path {
+    fill:none!important;
+    stroke:rgba(215,188,133,.9)!important;
+    stroke-width:1.7!important;
+    stroke-linecap:round!important;
+    stroke-dasharray:5 6!important;
+    stroke-dashoffset:0!important;
+  }
+
+  /* Celular em pé: CTA de introdução maior e centralizado acima da barra de navegação. */
+  @media screen and (max-width:760px) and (min-height:561px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(154px + env(safe-area-inset-bottom))!important;
+      transform:translateX(-50%)!important;
+      width:min(340px,calc(100vw - 32px))!important;
+      max-width:calc(100vw - 32px)!important;
+      min-height:48px!important;
+      padding:13px 18px!important;
+      border-radius:14px!important;
+      text-align:center!important;
+      justify-content:center!important;
+      font-size:11px!important;
+      letter-spacing:.12em!important;
+      box-shadow:0 10px 26px rgba(14,27,42,.28)!important;
+      z-index:82!important;
+    }
+    #rvtCinemaLaunch.ready:hover {
+      transform:translate(-50%,-1px)!important;
+    }
+
+    /* O resumo principal fica compacto no celular; o cartão de ajuda continua acessível pelo ⓘ. */
+    #brand {
+      width:min(180px,calc(100vw - 64px))!important;
+      max-width:calc(100vw - 64px)!important;
+      padding:7px 9px!important;
+    }
+    #brand .rvt-main-wordmark { width:118px!important; }
+    #brand .rvt-main-brand .sub { font-size:7px!important; letter-spacing:.1em!important; }
+    #brand p, #brand .zones, #brand #secList { display:none!important; }
+  }
+
+  /* Celular deitado: CTA compacto, mas com contraste e área de toque preservados. */
+  @media screen and (max-height:560px) and (max-width:900px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:auto!important;
+      right:10px!important;
+      bottom:calc(54px + env(safe-area-inset-bottom))!important;
+      transform:none!important;
+      width:min(230px,43vw)!important;
+      min-height:40px!important;
+      padding:10px 13px!important;
+      font-size:10px!important;
+    }
+  }
+
+  /* Tablet: os dois mapas continuam lado a lado; o conector acompanha o marcador. */
+  @media screen and (min-width:761px) and (max-width:1000px) {
+    #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge {
+      left:36.1%!important;
+      top:43.5%!important;
+      width:14.9%!important;
+      height:22%!important;
+    }
+  }
+</style>
+
+
+<style id="rvtGlobalVisualPolishDesktopMobile">
+  /* Sem títulos de cena sobre o player: mantemos apenas marca, progresso e controles. */
+  #rvtCinemaCaption,
+  #rvtCinemaStatus {
+    display:none!important;
+  }
+
+  /* Cartão-resumo acompanha a superfície clara do menu principal em qualquer tela. */
+  #brand {
+    background:var(--paper)!important;
+    border:1px solid rgba(255,255,255,.92)!important;
+    color:var(--ink)!important;
+    box-shadow:0 14px 38px rgba(14,27,42,.18)!important;
+    backdrop-filter:blur(12px)!important;
+  }
+  #brand h1, #brand .secBtn, #brand #secList {
+    color:var(--ink)!important;
+  }
+  #brand p { color:var(--muted)!important; }
+  #brand .rvt-main-brand .sub { color:var(--gold)!important; }
+
+  /* Remove a terceira linha tracejada que saía do marcador; ficam só as duas guias do zoom. */
+  #rvtCinemaExternal[data-visual="intro"] .rvt-sp-connector-stem {
+    display:none!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-geo-zoom-bridge svg path {
+    fill:none!important;
+    stroke:rgba(215,188,133,.9)!important;
+    stroke-width:1.7!important;
+    stroke-linecap:round!important;
+    stroke-dasharray:5 6!important;
+  }
+
+  /* CTA principal centralizado, logo acima do menu de câmera, no desktop e no tablet. */
+  #rvtCinemaLaunch {
+    left:50%!important;
+    right:auto!important;
+    bottom:124px!important;
+    transform:translateX(-50%)!important;
+    width:min(340px,calc(100vw - 32px))!important;
+    max-width:calc(100vw - 32px)!important;
+    min-height:46px!important;
+    padding:12px 18px!important;
+    border-radius:13px!important;
+    text-align:center!important;
+    justify-content:center!important;
+    font-size:11px!important;
+    letter-spacing:.12em!important;
+    z-index:82!important;
+  }
+  #rvtCinemaLaunch.ready:hover {
+    transform:translate(-50%,-1px)!important;
+  }
+
+  /* No celular em pé, considera a barra de câmera em duas linhas. */
+  @media screen and (max-width:760px) and (min-height:561px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(142px + env(safe-area-inset-bottom))!important;
+      width:min(340px,calc(100vw - 32px))!important;
+      max-width:calc(100vw - 32px)!important;
+      min-height:48px!important;
+      padding:13px 18px!important;
+      border-radius:14px!important;
+      text-align:center!important;
+      justify-content:center!important;
+      font-size:11px!important;
+      letter-spacing:.12em!important;
+    }
+    #rvtCinemaLaunch.ready:hover {
+      transform:translate(-50%,-1px)!important;
+    }
+  }
+
+  /* No celular deitado, a barra é baixa; o botão continua centralizado logo acima dela. */
+  @media screen and (max-height:560px) and (max-width:900px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(62px + env(safe-area-inset-bottom))!important;
+      transform:translateX(-50%)!important;
+      width:min(260px,calc(100vw - 32px))!important;
+      min-height:40px!important;
+      padding:9px 14px!important;
+      font-size:10px!important;
+    }
+    #rvtCinemaLaunch.ready:hover {
+      transform:translate(-50%,-1px)!important;
+    }
+  }
+</style>
+
+
+<style id="rvtMusicPlayerControls">
+  /* Barra de reprodução com aparência de player musical, comum ao desktop e ao celular. */
+  #rvtCinemaControls {
+    width:min(470px,calc(100vw - 28px))!important;
+    padding:13px 16px 14px!important;
+    border:1px solid rgba(200,162,90,.62)!important;
+    border-radius:17px!important;
+    background:rgba(14,27,42,.96)!important;
+    box-shadow:0 16px 46px rgba(0,0,0,.32)!important;
+    backdrop-filter:blur(16px)!important;
+    overflow:visible!important;
+  }
+  #rvtCinemaControls .rvt-player-internal-status {display:none!important}
+  #rvtCinemaControls .rvt-player-topline {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:0 1px 10px;
+  }
+  #rvtCinemaControls .rvt-player-brand {
+    color:#E1C68F;font-size:9px;line-height:1.2;font-weight:850;
+    letter-spacing:.16em;text-transform:uppercase;
+  }
+  #rvtCinemaControls .rvt-player-brand i {font-style:normal;opacity:.65;padding:0 2px}
+  #rvtCinemaTimecode {
+    color:rgba(255,255,255,.82)!important;
+    font-size:10px!important;font-variant-numeric:tabular-nums;
+  }
+  #rvtCinemaProgress {
+    height:5px!important;margin:0 0 13px!important;
+    background:rgba(255,255,255,.16)!important;border-radius:99px!important;
+    cursor:default;
+  }
+  #rvtCinemaProgressFill {background:linear-gradient(90deg,#A77D3C,#E6CA88)!important}
+  #rvtCinemaControls .rvt-player-actions {
+    display:grid!important;grid-template-columns:minmax(0,1fr) 40px!important;
+    align-items:center!important;gap:10px!important;
+  }
+  #rvtCinemaControls .rvt-player-transport {
+    display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;
+  }
+  #rvtCinemaControls .rvt-player-btn {
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    display:inline-grid!important;place-items:center!important;
+    padding:0!important;margin:0!important;border-radius:50%!important;
+    border:1px solid rgba(255,255,255,.2)!important;
+    background:#1B3047!important;color:#F4F6F8!important;
+    box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+    transition:background .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease!important;
+    cursor:pointer;flex:0 0 auto;
+  }
+  #rvtCinemaControls .rvt-player-btn svg {width:19px!important;height:19px!important;display:block;}
+  #rvtCinemaControls .rvt-player-btn:hover:not(:disabled) {
+    background:#29445F!important;border-color:rgba(225,198,143,.65)!important;transform:translateY(-1px);
+  }
+  #rvtCinemaControls .rvt-player-play {
+    width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+    background:#C8A25A!important;border-color:#D8B66F!important;color:#0E1B2A!important;
+    box-shadow:0 5px 16px rgba(200,162,90,.25)!important;
+  }
+  #rvtCinemaControls .rvt-player-play svg {width:22px!important;height:22px!important}
+  #rvtCinemaControls .rvt-player-play:hover:not(:disabled) {background:#D8B66F!important;color:#0E1B2A!important}
+  #rvtCinemaControls .rvt-player-btn:disabled {opacity:.34!important;filter:saturate(.55);cursor:not-allowed!important;transform:none!important}
+  #rvtCinemaControls .rvt-player-exit {
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important;
+    color:#D5DEE6!important;
+  }
+  #rvtCinemaControls .rvt-player-exit svg {width:18px!important;height:18px!important}
+  #rvtCinemaControls .rvt-player-exit:hover:not(:disabled) {background:#713C43!important;border-color:#A65D62!important;color:#fff!important}
+  #rvtCinemaControls .hint,.rvt-player-internal-status {display:none!important}
+  #rvtCinemaControls .head {display:none!important}
+  @media (max-width:760px) {
+    #rvtCinemaControls {
+      width:min(400px,calc(100vw - 20px))!important;
+      max-height:none!important;overflow:visible!important;
+      padding:10px 11px 11px!important;border-radius:15px!important;
+    }
+    #rvtCinemaControls .rvt-player-topline {margin-bottom:8px}
+    #rvtCinemaControls .rvt-player-brand {font-size:8px;letter-spacing:.12em}
+    #rvtCinemaTimecode {font-size:9px!important}
+    #rvtCinemaProgress {height:4px!important;margin-bottom:10px!important}
+    #rvtCinemaControls .rvt-player-actions {grid-template-columns:minmax(0,1fr) 36px!important;gap:7px!important}
+    #rvtCinemaControls .rvt-player-transport {gap:8px}
+    #rvtCinemaControls .rvt-player-btn {width:39px!important;height:39px!important;min-width:39px!important;min-height:39px!important}
+    #rvtCinemaControls .rvt-player-btn svg {width:17px!important;height:17px!important}
+    #rvtCinemaControls .rvt-player-play {width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+    #rvtCinemaControls .rvt-player-play svg {width:20px!important;height:20px!important}
+    #rvtCinemaControls .rvt-player-exit {width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+  }
+  @media (max-width:360px) {
+    #rvtCinemaControls .rvt-player-transport {gap:5px}
+    #rvtCinemaControls .rvt-player-btn {width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+    #rvtCinemaControls .rvt-player-play {width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important}
+  }
+</style>
+
+
+<style id="rvtAllInterfaceSurfacesNavy">
+  /* Tema único RVT: aplica o azul-marinho também aos cartões, etiquetas e dicas que ainda estavam claros. */
+  :root {
+    --paper: rgba(14,27,42,.975);
+    --ink: #EEF3F7;
+    --muted: #B5C3D0;
+    --line: rgba(220,190,128,.22);
+  }
+
+  /* Cartão institucional da maquete e painel de informação. */
+  #brand.card,
+  #infoWrap.card {
+    background:linear-gradient(148deg,rgba(14,27,42,.985),rgba(22,40,59,.985))!important;
+    border:1px solid rgba(200,162,90,.58)!important;
+    color:#EEF3F7!important;
+    box-shadow:0 16px 42px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045)!important;
+    backdrop-filter:blur(16px)!important;
+    -webkit-backdrop-filter:blur(16px)!important;
+  }
+  #brand h1,
+  #brand .secBtn,
+  #brand #secList,
+  #infoWrap #info,
+  #infoWrap h2,
+  #infoWrap dd,
+  #infoWrap .list div { color:#EEF3F7!important; }
+  #brand .rvt-main-wordmark {
+    filter:brightness(0) invert(1)!important;
+  }
+  #brand .rvt-main-brand .sub,
+  #brand .sub { color:#D9B978!important; }
+  #brand p,
+  #infoWrap p.muted,
+  #infoWrap dt,
+  #brand .secBtn em,
+  #infoWrap .muted { color:#B5C3D0!important; }
+  #brand .secBtn { background:transparent!important; }
+  #brand .secBtn:hover { background:rgba(75,105,132,.28)!important; }
+
+  /* Zonas: deixam de usar etiquetas pastel claras e passam a usar variações discretas do azul RVT. */
+  #brand .zones .z1,
+  #brand .zones .z2 {
+    background:#1B3047!important;
+    color:#E8D3A7!important;
+    border:1px solid rgba(200,162,90,.34)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+  }
+  #brand .zones .z2 {
+    background:#203A53!important;
+    color:#C6DCEC!important;
+    border-color:rgba(141,181,211,.34)!important;
+  }
+
+  /* O painel de ajuda e os detalhes selecionados usam a mesma superfície escura. */
+  #infoWrap .eyebrow { color:#D9B978!important; }
+  #infoWrap dl { color:#EEF3F7!important; }
+  #infoWrap .list div { border-bottom-color:rgba(220,190,128,.18)!important; }
+  #infoWrap .tag.est {
+    background:rgba(200,162,90,.18)!important;
+    color:#E8C987!important;
+    border:1px solid rgba(200,162,90,.28)!important;
+  }
+  #infoWrap .tag.ok {
+    background:rgba(73,151,112,.18)!important;
+    color:#9AD4B4!important;
+    border:1px solid rgba(73,151,112,.3)!important;
+  }
+
+  /* Botão de informação: sai do círculo branco e combina com a barra azul-marinho. */
+  #closeInfo {
+    background:#1B3047!important;
+    color:#E7C987!important;
+    border:1px solid rgba(200,162,90,.62)!important;
+    box-shadow:0 7px 20px rgba(0,0,0,.32)!important;
+  }
+  #closeInfo:hover {
+    background:#29445F!important;
+    color:#F5E4BD!important;
+  }
+
+  /* Etiquetas flutuantes de setores, que antes apareciam em cápsulas brancas. */
+  .lbl.sec {
+    background:rgba(14,27,42,.97)!important;
+    color:#F0F4F7!important;
+    border:1px solid rgba(200,162,90,.48)!important;
+    box-shadow:0 5px 16px rgba(0,0,0,.34)!important;
+  }
+  .lbl.sec i { color:#B8C7D3!important; }
+  .lbl.room {
+    background:rgba(14,27,42,.94)!important;
+    color:#F0F4F7!important;
+    border:1px solid rgba(200,162,90,.3)!important;
+  }
+  .lbl.room i { color:#B8C7D3!important; }
+
+  /* Dica de navegação inferior: substitui a cápsula branca/esverdeada. */
+  #help {
+    background:rgba(14,27,42,.94)!important;
+    color:#D7E0E8!important;
+    border:1px solid rgba(200,162,90,.42)!important;
+    box-shadow:0 6px 18px rgba(0,0,0,.26)!important;
+    backdrop-filter:blur(10px)!important;
+    -webkit-backdrop-filter:blur(10px)!important;
+  }
+
+  /* Pequenos campos e seletores fora da barra não podem voltar ao branco. */
+  #brand select,
+  #infoWrap select,
+  #brand input:not([type="checkbox"]),
+  #infoWrap input:not([type="checkbox"]) {
+    color:#F0F4F7!important;
+    background:#1B3047!important;
+    border-color:rgba(219,230,239,.2)!important;
+    color-scheme:dark;
+  }
+
+  /* A versão escura também se aplica em telas estreitas; preserva a geometria responsiva existente. */
+  @media (max-width:760px) {
+    #brand.card,
+    #infoWrap.card {
+      background:linear-gradient(148deg,rgba(14,27,42,.985),rgba(22,40,59,.985))!important;
+      border-color:rgba(200,162,90,.58)!important;
+      color:#EEF3F7!important;
+    }
+    #brand .rvt-main-wordmark { filter:brightness(0) invert(1)!important; }
+    #help { display:none!important; }
+  }
+</style>
+
+<style id="rvtTopLeftLogoBackdropOnlyAfterIntro">
+  /* A abertura central volta ao visual sem placa. O fundo aparece apenas quando a marca se acomoda no canto superior esquerdo. */
+  #rvtCinemaExternal[data-visual="intro"].rvt-location-reveal .rvt-brand-lockup {
+    box-sizing:border-box!important;
+    padding:10px 14px!important;
+    border:1px solid rgba(200,162,90,.48)!important;
+    border-radius:12px!important;
+    background:linear-gradient(145deg,rgba(9,24,38,.94),rgba(18,39,57,.92))!important;
+    box-shadow:0 10px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07)!important;
+    -webkit-backdrop-filter:blur(12px) saturate(112%)!important;
+    backdrop-filter:blur(12px) saturate(112%)!important;
+  }
+  @media(max-width:760px) {
+    #rvtCinemaExternal[data-visual="intro"].rvt-location-reveal .rvt-brand-lockup {
+      padding:7px 10px!important;
+      border-radius:9px!important;
+    }
+  }
+</style>
+
+
+<style id="rvtCinemaBrandBadgeReplacement">
+  /* Substitui SOMENTE a marca pequena no canto superior esquerdo da cena de fábrica.
+     A abertura centralizada e a transição de localização permanecem inalteradas. */
+  #rvtCinemaBrand{
+    top:18px!important;
+    left:22px!important;
+    right:auto!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:0!important;
+    width:230px!important;
+    min-height:64px!important;
+    padding:13px 18px!important;
+    box-sizing:border-box!important;
+    background:rgba(14,27,42,.98)!important;
+    border:1px solid rgba(200,162,90,.78)!important;
+    border-radius:12px!important;
+    box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+    backdrop-filter:blur(7px);
+    text-shadow:none!important;
+  }
+  #rvtCinemaBrand .rvt-cinema-wordmark{
+    display:block!important;
+    width:100%!important;
+    max-width:188px!important;
+    height:auto!important;
+    object-fit:contain!important;
+    filter:none!important;
+  }
+  #rvtCinemaBrand small{display:none!important}
+  @media(max-width:760px){
+    #rvtCinemaBrand{
+      top:12px!important;
+      left:12px!important;
+      width:205px!important;
+      min-height:57px!important;
+      padding:11px 16px!important;
+      border-radius:11px!important;
+    }
+    #rvtCinemaBrand .rvt-cinema-wordmark{max-width:168px!important}
+  }
+</style>
+
 </head>
 <body class="panel-open">
 <div id="stage"></div><div id="labels"></div>
@@ -1159,18 +2045,58 @@ dl{display:grid;grid-template-columns:112px 1fr;gap:7px 10px;margin:0 0 10px;fon
   <div class="zones"><span class="z1">ZONA MECÂNICA<br>R · E · C · W</span><span class="z2">ZONA LIMPA<br>T · I · F</span></div>
   <div id="secList"></div>
 </section>
-<button id="closeInfo" title="Painel de informações">ⓘ</button>
+<button id="closeInfo" title="Abrir painel de informações" aria-label="Abrir painel de informações" aria-expanded="true">ⓘ</button>
 <aside id="infoWrap" class="card"><div id="info">
   <div class="eyebrow">Como usar</div>
   <h2>Clique em um equipamento, setor ou sala</h2>
   <p class="muted">O painel mostra nome, fabricante, modelo, quantidade, dimensões ou área reservada e a função produtiva. Arraste para girar, use a roda para aproximar e o botão direito (ou dois dedos) para mover a câmera.</p>
   <dl><dt>Equipamentos</dt><dd>30 unidades principais em 15 tipos (2 de cada), além de bancadas e estações auxiliares</dd><dt>Fluxo</dt><dd>R → E → C → W → T → I → F</dd><dt>Escala</dt><dd>1 unidade = 1 m</dd></dl>
 </div></aside>
-<nav id="bar" class="card">
-  <div class="grp"><button data-view="iso">Isométrica</button><button data-view="top">Superior</button><button data-view="front">Fachada</button></div>
-  <div class="grp"><button class="chip" data-view="R">R</button><button class="chip" data-view="E">E</button><button class="chip" data-view="C">C</button><button class="chip" data-view="W">W</button><button class="chip" data-view="T">T</button><button class="chip" data-view="I">I</button><button class="chip" data-view="F">F</button><button data-view="LAB">Lab.</button><button data-view="CMP">Compressores</button><button data-view="REST">Descanso</button><button data-view="APO">Apoio</button></div>
-  <div class="grp"><label class="tg"><input id="tRoof" type="checkbox">Cobertura</label><label class="tg"><input id="tWalls" type="checkbox" checked>Paredes</label><label class="tg"><input id="tFlows" type="checkbox" checked>Fluxos</label><label class="tg"><input id="tLabels" type="checkbox" checked>Rótulos</label><label class="tg"><input id="tSite" type="checkbox" checked>Entorno</label></div>
-  <div class="grp"><select id="eqSelect"><option value="">Selecionar equipamento…</option></select><button id="exportPng">Exportar PNG</button></div>
+<nav id="bar" class="card toolbar-modern" aria-label="Controles da maquete">
+  <div class="grp view-modes" aria-label="Vistas principais">
+    <button data-view="iso" class="active">Isométrica</button>
+    <button data-view="top">Superior</button>
+    <button data-view="front">Fachada</button>
+  </div>
+  <div class="toolbar-menu-group">
+    <button type="button" class="toolbar-menu-trigger" id="sectorsToggle" aria-expanded="false" aria-controls="sectorsPopover">Setores <span class="chevron">⌃</span></button>
+    <div class="toolbar-popover sectors-popover" id="sectorsPopover" role="group" aria-label="Setores e ambientes">
+      <div class="popover-title">Explorar setores e ambientes</div>
+      <div class="sector-grid">
+        <button class="chip" data-view="R">R · Recebimento</button>
+        <button class="chip" data-view="E">E · Estoque</button>
+        <button class="chip" data-view="C">C · Corte</button>
+        <button class="chip" data-view="W">W · Conformação</button>
+        <button class="chip" data-view="T">T · Tratamentos</button>
+        <button class="chip" data-view="I">I · Inspeção</button>
+        <button class="chip" data-view="F">F · Expedição</button>
+        <button data-view="LAB">Laboratório</button>
+        <button data-view="CMP">Compressores</button>
+        <button data-view="REST">Descanso</button>
+        <button data-view="APO">Apoio</button>
+      </div>
+    </div>
+  </div>
+  <div class="toolbar-menu-group">
+    <button type="button" class="toolbar-menu-trigger" id="layersToggle" aria-expanded="false" aria-controls="layersPopover">Exibição <span class="chevron">⌃</span></button>
+    <div class="toolbar-popover layers-popover" id="layersPopover" role="group" aria-label="Camadas visuais">
+      <div class="popover-title">Camadas visuais</div>
+      <div class="layer-options">
+        <label class="tg"><input id="tRoof" type="checkbox">Cobertura</label>
+        <label class="tg"><input id="tWalls" type="checkbox" checked>Paredes</label>
+        <label class="tg"><input id="tFlows" type="checkbox" checked>Fluxos</label>
+        <label class="tg"><input id="tLabels" type="checkbox" checked>Rótulos</label>
+        <label class="tg"><input id="tSite" type="checkbox" checked>Entorno</label>
+      </div>
+    </div>
+  </div>
+  <div class="toolbar-menu-group equipment-menu-group">
+    <button type="button" class="toolbar-menu-trigger" id="equipmentToggle" aria-expanded="false" aria-controls="equipmentPopover">Equipamentos <span class="chevron">⌃</span></button>
+    <div class="toolbar-popover equipment-popover" id="equipmentPopover" role="group" aria-label="Selecionar equipamento">
+      <div class="popover-title">Localizar equipamento</div>
+      <select id="eqSelect"><option value="">Selecionar equipamento…</option></select>
+    </div>
+  </div>
 </nav>
 <div id="help">Arraste: girar · Roda: zoom · Botão direito: mover · Clique: inspecionar</div>
 <script>/**
@@ -3252,37 +4178,7 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
   function openPanel() { document.body.classList.add('panel-open'); }
   $('closeInfo').onclick = () => { document.body.classList.toggle('panel-open'); };
 
-  // ---------------------------------------------------------------- exportação PNG (com rótulos e carimbo)
-  $('exportPng').onclick = () => {
-    const scale = 2, w = innerWidth * scale, h = innerHeight * scale;
-    const oldRatio = renderer.getPixelRatio();
-    renderer.setPixelRatio(scale); renderer.setSize(innerWidth, innerHeight, false);
-    renderer.render(scene, camera);
-    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
-    x.drawImage(renderer.domElement, 0, 0, w, h);
-    if (labelLayer.style.display !== 'none') {
-      x.textBaseline = 'middle';
-      LBL.forEach(L => {
-        if (L.el.style.display === 'none') return;
-        tmp.copy(L.v).project(camera); const px = (tmp.x * 0.5 + 0.5) * w, py = (-tmp.y * 0.5 + 0.5) * h;
-        const txt = L.el.innerText.replace(/\n/g, ' · ');
-        x.font = `${L.cls === 'sec' ? 700 : 600} ${(L.cls === 'sec' ? 13 : 11) * scale}px Arial`;
-        const tw = x.measureText(txt).width + 16 * scale, th = (L.cls === 'sec' ? 24 : 19) * scale;
-        x.fillStyle = L.cls === 'sec' ? 'rgba(255,255,255,0.94)' : 'rgba(19,38,58,0.86)';
-        x.beginPath(); x.roundRect ? x.roundRect(px - tw / 2, py - th / 2, tw, th, th / 2) : x.rect(px - tw / 2, py - th / 2, tw, th); x.fill();
-        x.fillStyle = L.cls === 'sec' ? '#13263A' : '#FFFFFF'; x.textAlign = 'center'; x.fillText(txt, px, py + 1);
-      });
-    }
-    const fh = 58 * scale;
-    x.fillStyle = 'rgba(14,27,42,0.94)'; x.fillRect(0, h - fh, w, fh);
-    x.fillStyle = '#C8A25A'; x.fillRect(0, h - fh, w, 2 * scale);
-    x.textAlign = 'left';
-    x.fillStyle = '#FFFFFF'; x.font = `700 ${15 * scale}px Arial`; x.fillText('RVT COMPANY — Maquete 3D da fábrica de rebites aeronáuticos sólidos', 18 * scale, h - fh + 22 * scale);
-    x.fillStyle = '#C8A25A'; x.font = `600 ${11 * scale}px Arial`; x.fillText(`Vista: ${VIEWS[currentView] ? VIEWS[currentView].label : 'livre'}${selTag ? ' · selecionado ' + selTag : ''} · galpão 48 × 40 m (1.920 m²) · planta-base SLP`, 18 * scale, h - fh + 42 * scale);
-    renderer.setPixelRatio(oldRatio); renderer.setSize(innerWidth, innerHeight, false);
-    const a = document.createElement('a'); a.download = `RVT_maquete_${currentView}.png`; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
-    window.__lastExport = { w, h, url: a.href };
-  };
+  // Exportação de imagem removida da interface para simplificar a apresentação.
 
   // ---------------------------------------------------------------- loop
   addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
@@ -3305,7 +4201,6 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     renderer.render(scene, camera);
     updateLabels();
   }
-  if (innerWidth < 760) document.body.classList.remove('panel-open');
   setView('iso', true);
   // modo de demonstração (usado na validação): window.RVT_DEMO = ['iso','top',...]
   if (window.RVT_DEMO) {
@@ -3559,8 +4454,8 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
 
             <div class="rvt-geo-zoom-bridge" aria-hidden="true">
               <svg viewBox="0 0 120 260" preserveAspectRatio="none">
-                <path d="M2 78 C42 78 55 30 118 30"/>
-                <path d="M2 152 C42 152 55 220 118 220"/>
+                <path d="M2 112 C38 112 62 30 118 30"/>
+                <path d="M2 112 C38 112 62 220 118 220"/>
               </svg>
               <span>AMPLIAÇÃO</span>
             </div>
@@ -3586,20 +4481,29 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     </div>
     <div class="finance-footnote">Projeções preliminares · cenário-base</div>
   </section>
-  <section id="rvtCinemaControls" aria-label="Controles do modo cinematográfico">
-    <div class="head"><strong>RVT · Modo cinematográfico</strong><span id="rvtCinemaStatus">8 faixas de narração · áudios 00, 01 e 05 atualizados</span><span id="rvtCinemaTimecode">00:00 / 01:05</span></div>
-    <div id="rvtCinemaProgress"><div id="rvtCinemaProgressFill"></div></div>
-    <div class="actions">
-      <button class="primary" id="rvtCinemaStart">▶ Iniciar sequência</button>
-      <button id="rvtCinemaPause" disabled>Ⅱ Pausar</button>
-      <button id="rvtCinemaReset">↺ Reiniciar</button>
-      <button id="rvtCinemaMute">🔊 Narração ligada</button>
-      <button id="rvtCinemaExit">Sair</button>
-      <div class="solo"><select id="rvtCinemaShot" aria-label="Selecionar tomada individual">
-        <option value="overview">Visão geral</option><option value="layout">Layout e fluxo em U</option><option value="production">Conformação a frio — duas linhas</option><option value="qualityVision">Inspeção óptica final</option><option value="metrology">Controle metrológico</option><option value="traceability">QR Code e rastreabilidade</option><option value="wash">Lavagem ultrassônica — tomada complementar</option><option value="treatments">Tratamentos terceirizados</option><option value="finalInspection">Inspeção final e embalagem</option><option value="shipping">Expedição de produtos acabados</option><option value="lab">Laboratório — tomada complementar</option><option value="final">Encerramento</option>
-      </select><button id="rvtCinemaPlayShot">Ver tomada</button></div>
+  <section id="rvtCinemaControls" aria-label="Player da introdução cinematográfica">
+    <div class="rvt-player-internal-status" aria-hidden="true"><span id="rvtCinemaStatus">Pronto para reproduzir</span></div>
+    <div class="rvt-player-topline"><span class="rvt-player-brand">RVT COMPANY <i>·</i> APRESENTAÇÃO</span><span id="rvtCinemaTimecode">00:00 / 01:05</span></div>
+    <div id="rvtCinemaProgress" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="rvtCinemaProgressFill"></div></div>
+    <div class="actions rvt-player-actions">
+      <div class="rvt-player-transport" aria-label="Controles de reprodução">
+        <button class="primary rvt-player-btn rvt-player-play" id="rvtCinemaStart" type="button" aria-label="Reproduzir" title="Reproduzir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="rvt-player-btn" id="rvtCinemaPause" type="button" aria-label="Pausar" title="Pausar" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3.2v13H7.5zM13.3 5.5h3.2v13h-3.2z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="rvt-player-btn" id="rvtCinemaReset" type="button" aria-label="Parar e voltar ao início" title="Parar e voltar ao início">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.4" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="rvt-player-btn" id="rvtCinemaMute" type="button" aria-label="Desativar som" aria-pressed="false" title="Desativar som">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9v6h4l5 4V5l-5 4h-4Z" fill="currentColor" stroke="none"/><path d="M16 8.5a5 5 0 0 1 0 7M18.4 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button class="rvt-player-btn rvt-player-exit" id="rvtCinemaExit" type="button" aria-label="Fechar introdução" title="Fechar introdução">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <div class="hint">Narração integrada · ESPAÇO pausar/continuar · H ocultar controles · ESC encerrar</div>
   </section>
 </div>
 <script id="rvtCinemaController">
@@ -3750,7 +4654,12 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
   function setNarrationMuted(value) {
     narrationMuted = !!value;
     narrationPlayers.forEach(audio => { audio.muted = narrationMuted; });
-    btnMute.textContent = narrationMuted ? '🔇 Narração desligada' : '🔊 Narração ligada';
+    btnMute.innerHTML = narrationMuted
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9v6h4l5 4V5l-5 4h-4Z" fill="currentColor" stroke="none"/><path d="m17 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9v6h4l5 4V5l-5 4h-4Z" fill="currentColor" stroke="none"/><path d="M16 8.5a5 5 0 0 1 0 7M18.4 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    btnMute.setAttribute('aria-pressed', String(narrationMuted));
+    btnMute.setAttribute('aria-label', narrationMuted ? 'Ativar som' : 'Desativar som');
+    btnMute.title = narrationMuted ? 'Ativar som' : 'Desativar som';
   }
 
   // Espera os metadados das oito faixas para que a câmera siga a duração real de cada fala.
@@ -3849,7 +4758,7 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     RVT.clearSelection();RVT.controls.autoRotate=!!rotate;RVT.controls.autoRotateSpeed=speed;RVT.setView(key,false);
   }
   function focus(tag,duration=900){RVT.controls.autoRotate=false;RVT.selectEq(tag,true,duration);}
-  function setProgress(ms){progressFill.style.width=Math.max(0,Math.min(100,ms/totalMs*100))+'%';}
+  function setProgress(ms){const value=Math.max(0,Math.min(100,ms/totalMs*100));progressFill.style.width=value+'%';const progress=$('rvtCinemaProgress');if(progress)progress.setAttribute('aria-valuenow',String(Math.round(value)));}
   function formatTime(ms){const sec=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
   function setStatus(text){status.textContent=text;}
   function displayControls(show){clean=!show;document.body.classList.toggle('rvt-cinema-clean',clean);}
@@ -3929,10 +4838,21 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     RVT.setPlaybackPaused(false);RVT.controls.autoRotate=false;RVT.clearSelection();RVT.setView('iso',true);resetShipmentTruck();
     setCaption('ROTEIRO PROMOCIONAL · 65 SEGUNDOS','RVT Company','Câmeras sincronizadas com a narração: produção, qualidade, logística, financeiro e encerramento.');
     setStatus(narrationReady ? '8 faixas de narração · pronto para apresentar' : 'Carregando as 8 faixas de narração…');timecode.textContent='00:00 / 01:05';setProgress(0);
-    btnStart.disabled=!narrationReady;btnStart.textContent='▶ Iniciar vídeo com narração';btnPause.disabled=true;btnPause.textContent='Ⅱ Pausar';
+    btnStart.disabled=!narrationReady;btnPause.disabled=true;updateControls();setNarrationMuted(narrationMuted);
     if(!raf)raf=requestAnimationFrame(progressLoop);
   }
-  function stopPlayback(){running=false;paused=false;stopNarration(true);RVT.setPlaybackPaused(false);RVT.controls.autoRotate=false;btnPause.disabled=true;btnPause.textContent='Ⅱ Pausar';}
+  function stopPlayback(){running=false;paused=false;stopNarration(true);RVT.setPlaybackPaused(false);RVT.controls.autoRotate=false;btnPause.disabled=true;}
+  function stopAndReset(){
+    if(!active)enter();
+    stopPlayback();
+    isIndividual=false;stepIndex=-1;completedMs=0;pausedElapsed=0;
+    resetShipmentTruck();showFinance(false);showFootprint(false);
+    showExternal(true,steps[0].external);steps[0].action();
+    setCaption('ROTEIRO PROMOCIONAL · 65 SEGUNDOS','RVT Company','Pressione reproduzir para começar.');
+    setStatus('Parado · pronto para reproduzir');
+    setProgress(0);timecode.textContent='00:00 / '+formatTime(totalMs);
+    updateControls();
+  }
   function exit(){
     if(!active)return;
     stopPlayback();if(raf){cancelAnimationFrame(raf);raf=0;}
@@ -3953,8 +4873,16 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     RVT.setPlaybackPaused(false);active=false;running=false;paused=false;clean=false;isIndividual=false;snapshot=null;
   }
   function updateControls(){
-    if(running){btnPause.disabled=false;btnPause.textContent=paused?'▶ Continuar':'Ⅱ Pausar';btnStart.disabled=true;btnStart.textContent='▶ Em execução';}
-    else{btnPause.disabled=true;btnPause.textContent='Ⅱ Pausar';btnStart.disabled=false;btnStart.textContent=isIndividual?'▶ Roteiro completo de 65 s':'▶ Iniciar roteiro de 65 s';}
+    // Player com comandos separados: Play inicia/retoma, Pause pausa, Stop volta ao início.
+    btnStart.disabled = !narrationReady || (running && !paused);
+    btnStart.setAttribute('aria-label', running && paused ? 'Retomar reprodução' : (completedMs >= totalMs ? 'Reproduzir novamente' : 'Reproduzir'));
+    btnStart.title = running && paused ? 'Retomar reprodução' : (completedMs >= totalMs ? 'Reproduzir novamente' : 'Reproduzir');
+    btnPause.disabled = !running || paused;
+    btnPause.setAttribute('aria-label', 'Pausar');
+    btnPause.title = 'Pausar';
+    btnReset.disabled = false;
+    btnReset.setAttribute('aria-label', 'Parar e voltar ao início');
+    btnReset.title = 'Parar e voltar ao início';
   }
   function enterStep(index){
     const s=steps[index];stepIndex=index;
@@ -3997,7 +4925,7 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     raf=requestAnimationFrame(progressLoop);
   }
   function playIndividual(){
-    if(!active)enter();stopPlayback();isIndividual=true;const key=$('rvtCinemaShot').value;const shot=individual[key]||individual.overview;selectedShot=key;
+    if(!active)enter();stopPlayback();isIndividual=true;const selector=$('rvtCinemaShot');const key=selector?selector.value:'overview';const shot=individual[key]||individual.overview;selectedShot=key;
     completedMs=0;setProgress(0);timecode.textContent='TOMADA INDIVIDUAL';showExternal(false);showFinance(false);showFootprint(key==='layout');
     setCaption(shot.scene,shot.title,shot.sub);setStatus('Tomada individual · '+shot.scene);shot.action();updateControls();
   }
@@ -4005,11 +4933,13 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
 
   launch.addEventListener('click',()=>{enter();startSequence();});
   $('rvtCinemaExit').addEventListener('click',exit);
-  btnStart.addEventListener('click',startSequence);
+  btnStart.addEventListener('click',()=>{
+    if(running && paused) pauseResume();
+    else if(!running) startSequence();
+  });
   btnMute.addEventListener('click',()=>setNarrationMuted(!narrationMuted));
-  btnPause.addEventListener('click',pauseResume);
-  btnReset.addEventListener('click',()=>{if(isIndividual)playIndividual();else startSequence();});
-  $('rvtCinemaPlayShot').addEventListener('click',playIndividual);
+  btnPause.addEventListener('click',()=>{if(running && !paused)pauseResume();});
+  btnReset.addEventListener('click',stopAndReset);
   document.addEventListener('keydown',e=>{
     if(!active)return;
     if(e.code==='Escape'){e.preventDefault();exit();}
@@ -4070,8 +5000,7 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     btnLaunch.setAttribute('aria-busy','false');
     btnLaunch.textContent = '▶ Introdução';
     btnLaunch.title = 'Iniciar a apresentação cinematográfica da RVT Company';
-    btnStart.disabled = false;
-    btnStart.textContent = '▶ Iniciar vídeo com narração';
+    updateControls();
     if (active && !running) setStatus('Introdução carregada · pronto para apresentar');
   }).catch(() => {
     setStatus('Falha ao carregar a introdução. Recarregue a página para tentar novamente.');
@@ -4083,5 +5012,291 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
 </script>
 
 <!-- RVT Company: 8 faixas incorporadas; áudios 00, 01 e 05 atualizados; cena 05 com câmera sincronizada, sequência de aproximadamente 65 s. -->
+
+<script id="rvtModernToolbarAndHelp">
+(() => {
+  const infoPanel = document.getElementById('infoWrap');
+  const infoButton = document.getElementById('closeInfo');
+  const menuDefs = [
+    ['sectorsToggle', 'sectorsPopover'],
+    ['layersToggle', 'layersPopover'],
+    ['equipmentToggle', 'equipmentPopover']
+  ];
+  const pairs = menuDefs.map(([buttonId, panelId]) => ({
+    button: document.getElementById(buttonId),
+    panel: document.getElementById(panelId)
+  })).filter(x => x.button && x.panel);
+
+  function closeMenus(exceptPanel = null) {
+    pairs.forEach(({button, panel}) => {
+      if (panel === exceptPanel) return;
+      panel.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  pairs.forEach(({button, panel}) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const willOpen = !panel.classList.contains('open');
+      closeMenus(panel);
+      panel.classList.toggle('open', willOpen);
+      button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    panel.addEventListener('click', event => event.stopPropagation());
+  });
+  document.querySelectorAll('#bar [data-view]').forEach(viewButton => {
+    viewButton.addEventListener('click', () => closeMenus());
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('#bar')) closeMenus();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenus();
+  });
+
+  // O botão de informação continua disponível depois que o painel inicial recolhe.
+  if (infoButton) {
+    const syncInfoButton = () => {
+      const isOpen = document.body.classList.contains('panel-open');
+      infoButton.setAttribute('aria-expanded', String(isOpen));
+      infoButton.setAttribute('aria-label', isOpen ? 'Fechar painel de informações' : 'Abrir painel de informações');
+      infoButton.title = isOpen ? 'Fechar painel de informações' : 'Abrir painel de informações';
+    };
+    syncInfoButton();
+    new MutationObserver(syncInfoButton).observe(document.body, { attributes:true, attributeFilter:['class'] });
+  }
+
+  // A ajuda inicial fica aberta para contextualizar a maquete e se recolhe sozinha.
+  // Se o visitante interagir antes do tempo, não fechamos o painel durante a interação.
+  if (document.body.classList.contains('panel-open') && infoPanel) {
+    let hideTimer = 0;
+    let cancelled = false;
+    const scheduleAutoHide = () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        if (!cancelled && document.body.classList.contains('panel-open')) {
+          document.body.classList.remove('panel-open');
+        }
+      }, 6200);
+    };
+    const cancelAutoHide = () => {
+      cancelled = true;
+      if (hideTimer) clearTimeout(hideTimer);
+      document.removeEventListener('pointerdown', cancelOnCanvas, true);
+      infoButton?.removeEventListener('click', cancelAutoHide);
+    };
+    const cancelOnCanvas = event => {
+      if (event.target.closest('#stage, #labels, #closeInfo')) cancelAutoHide();
+    };
+    const start = () => scheduleAutoHide();
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, {once:true});
+    document.addEventListener('pointerdown', cancelOnCanvas, true);
+    infoButton?.addEventListener('click', cancelAutoHide);
+  }
+})();
+</script>
+
 </body>
 </html>
+
+
+<style id="rvtIntroButtonBehindMenus">
+  /* Mantém a Introdução no lugar original; a barra e os menus abertos passam à frente dela. */
+  #rvtCinemaLaunch { z-index:19 !important; }
+  #bar { z-index:20 !important; }
+  #bar .toolbar-popover { z-index:40 !important; }
+</style>
+
+<style id="rvtFinalMenuThemeAndIntroScale">
+  /* RVT: tema azul-marinho e dourado aplicado à barra, aos botões e aos menus. */
+  #bar {
+    background:rgba(14,27,42,.97)!important;
+    border:1px solid rgba(200,162,90,.66)!important;
+    box-shadow:0 12px 34px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.055)!important;
+    color:#F1F4F7!important;
+  }
+  #bar .grp,
+  #bar .toolbar-menu-group + .toolbar-menu-group,
+  #bar .view-modes {
+    border-color:rgba(226,202,157,.22)!important;
+  }
+  #bar .view-modes button {
+    background:#1B3047!important;
+    border:1px solid rgba(219,230,239,.18)!important;
+    color:#EEF3F7!important;
+    box-shadow:0 2px 7px rgba(0,0,0,.12)!important;
+  }
+  #bar .view-modes button:hover {
+    background:#29445F!important;
+    border-color:rgba(220,190,128,.55)!important;
+  }
+  #bar .view-modes button.active {
+    background:#C8A25A!important;
+    border-color:#E0BF79!important;
+    color:#0E1B2A!important;
+  }
+  #bar .toolbar-menu-trigger {
+    background:#1B3047!important;
+    border:1px solid rgba(219,230,239,.18)!important;
+    color:#F1F4F7!important;
+    box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+  }
+  #bar .toolbar-menu-trigger:hover,
+  #bar .toolbar-menu-trigger[aria-expanded="true"] {
+    background:#29445F!important;
+    border-color:rgba(220,190,128,.62)!important;
+    color:#F7E7C6!important;
+    box-shadow:0 4px 12px rgba(0,0,0,.20)!important;
+  }
+  #bar .toolbar-menu-trigger .chevron {color:#D8B66F!important}
+
+  #bar .toolbar-popover {
+    background:rgba(14,27,42,.985)!important;
+    border:1px solid rgba(200,162,90,.62)!important;
+    box-shadow:0 18px 46px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.05)!important;
+    color:#EDF2F6!important;
+    backdrop-filter:blur(18px)!important;
+  }
+  #bar .popover-title {
+    color:#D9B978!important;
+  }
+  #bar .sector-grid button {
+    background:#1B3047!important;
+    border:1px solid rgba(219,230,239,.16)!important;
+    color:#EEF3F7!important;
+  }
+  #bar .sector-grid button:hover {
+    background:#29445F!important;
+    border-color:rgba(220,190,128,.56)!important;
+  }
+  #bar .sector-grid button.active {
+    background:#C8A25A!important;
+    border-color:#E0BF79!important;
+    color:#0E1B2A!important;
+  }
+  #bar .tg {
+    background:#1B3047!important;
+    border:1px solid rgba(219,230,239,.16)!important;
+    color:#EEF3F7!important;
+  }
+  #bar .tg:hover {
+    background:#29445F!important;
+    border-color:rgba(220,190,128,.5)!important;
+  }
+  #bar .tg input {accent-color:#D5B36C!important}
+  #bar .equipment-popover select,
+  #bar #eqSelect {
+    background:#1B3047!important;
+    border:1px solid rgba(219,230,239,.24)!important;
+    color:#F1F4F7!important;
+    color-scheme:dark;
+  }
+  #bar .equipment-popover select option,
+  #bar #eqSelect option {
+    background:#1B3047!important;
+    color:#F1F4F7!important;
+  }
+
+  /* CTA de introdução: discretamente menor e um pouco mais baixo, sem mudar a camada. */
+  #rvtCinemaLaunch {
+    width:min(292px,calc(100vw - 40px))!important;
+    max-width:calc(100vw - 40px)!important;
+    min-height:40px!important;
+    padding:9px 15px!important;
+    border-radius:11px!important;
+    font-size:10px!important;
+    letter-spacing:.10em!important;
+    bottom:112px!important;
+    z-index:19!important;
+  }
+  #rvtCinemaLaunch.ready:hover {transform:translate(-50%,-1px)!important}
+
+  /* Celular em pé: conserva o espaço acima do dock, com escala menor. */
+  @media screen and (max-width:760px) and (min-height:561px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:50%!important;right:auto!important;
+      bottom:calc(130px + env(safe-area-inset-bottom))!important;
+      width:min(286px,calc(100vw - 44px))!important;
+      max-width:calc(100vw - 44px)!important;
+      min-height:40px!important;
+      padding:9px 14px!important;
+      font-size:9.5px!important;
+    }
+  }
+  /* Celular deitado: ajuste compacto. */
+  @media screen and (max-height:560px) and (max-width:900px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      bottom:calc(56px + env(safe-area-inset-bottom))!important;
+      width:min(238px,calc(100vw - 40px))!important;
+      min-height:36px!important;
+      padding:7px 12px!important;
+      font-size:9px!important;
+    }
+  }
+
+  /* A barra e os popovers seguem acima do botão, como solicitado. */
+  #rvtCinemaLaunch {z-index:19!important}
+  #bar {z-index:20!important}
+  #bar .toolbar-popover {z-index:40!important}
+</style>
+
+
+
+<style id="rvtIntroLaunchCompactSpacing">
+  /* CTA mais compacto e próximo do menu de câmera, preservando centro e camada. */
+  #rvtCinemaLaunch {
+    left:50%!important;
+    right:auto!important;
+    bottom:74px!important;
+    transform:translateX(-50%)!important;
+    width:min(224px,calc(100vw - 40px))!important;
+    max-width:calc(100vw - 40px)!important;
+    min-height:37px!important;
+    padding:8px 12px!important;
+    border-radius:10px!important;
+    font-size:9.5px!important;
+    letter-spacing:.09em!important;
+    z-index:19!important;
+  }
+  #rvtCinemaLaunch.ready:hover { transform:translate(-50%,-1px)!important; }
+
+  /* Celular em pé: fica logo acima da barra de câmera em duas linhas. */
+  @media screen and (max-width:760px) and (min-height:561px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(116px + env(safe-area-inset-bottom))!important;
+      width:min(210px,calc(100vw - 42px))!important;
+      max-width:calc(100vw - 42px)!important;
+      min-height:36px!important;
+      padding:8px 11px!important;
+      border-radius:10px!important;
+      font-size:9px!important;
+      letter-spacing:.08em!important;
+    }
+    #rvtCinemaLaunch.ready:hover { transform:translate(-50%,-1px)!important; }
+  }
+
+  /* Celular deitado: conserva o espaço de toque sem ocupar a largura da tela. */
+  @media screen and (max-height:560px) and (max-width:900px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaLaunch {
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(70px + env(safe-area-inset-bottom))!important;
+      width:min(190px,calc(100vw - 40px))!important;
+      max-width:calc(100vw - 40px)!important;
+      min-height:34px!important;
+      padding:7px 10px!important;
+      font-size:8.5px!important;
+    }
+    #rvtCinemaLaunch.ready:hover { transform:translate(-50%,-1px)!important; }
+  }
+
+  /* Mantém os menus e seus popovers acima do CTA quando estiverem abertos. */
+  #rvtCinemaLaunch { z-index:19!important; }
+  #bar { z-index:20!important; }
+  #bar .toolbar-popover { z-index:40!important; }
+</style>
