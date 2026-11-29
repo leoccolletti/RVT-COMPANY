@@ -4064,6 +4064,7 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
   });
   [[1, 28], [2, 32]].forEach(([n, z]) => addLabel(`Linha ${n}`, 0.6, 2.4, z, 'line'));
   const tmp = new THREE.Vector3();
+  const mobilePortraitLabelLayout = window.matchMedia('(max-width:760px) and (hover:none) and (pointer:coarse) and (orientation:portrait)');
   function updateLabels() {
     if (labelLayer.style.display === 'none') return;
     const dist = camera.position.distanceTo(controls.target);
@@ -4073,7 +4074,18 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
       if (vis) {
         tmp.copy(L.v).project(camera);
         vis = tmp.z < 1 && tmp.z > -1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
-        if (vis) { L.el.style.transform = `translate(-50%,-50%) translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px,${(-tmp.y * 0.5 + 0.5) * innerHeight}px)`; }
+        if (vis) {
+          let screenX = (tmp.x * 0.5 + 0.5) * innerWidth;
+          let screenY = (-tmp.y * 0.5 + 0.5) * innerHeight;
+          // Em celulares na vertical, mantém as etiquetas inteiras dentro da área útil.
+          if (mobilePortraitLabelLayout.matches) {
+            const halfW = (L.el.offsetWidth || 120) / 2;
+            const halfH = (L.el.offsetHeight || 22) / 2;
+            screenX = Math.max(10 + halfW, Math.min(innerWidth - 10 - halfW, screenX));
+            screenY = Math.max(76 + halfH, Math.min(innerHeight - 166 - halfH, screenY));
+          }
+          L.el.style.transform = `translate(-50%,-50%) translate(${screenX}px,${screenY}px)`;
+        }
       }
       L.el.style.display = vis ? '' : 'none';
     }
@@ -5300,3 +5312,92 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
   #bar { z-index:20!important; }
   #bar .toolbar-popover { z-index:40!important; }
 </style>
+
+<style id="rvtMobileFinalAlignment">
+  /* Correções finais apenas para celulares: mantêm a versão desktop intocada. */
+  @media screen and (max-width:760px) and (hover:none) and (pointer:coarse) {
+    /* O atalho de informações e o painel correspondente não ocupam espaço no celular. */
+    #closeInfo,
+    #infoWrap {
+      display:none!important;
+      visibility:hidden!important;
+      pointer-events:none!important;
+    }
+
+    /* Player cinematográfico realmente centralizado: evita a largura somada a left/right. */
+    #rvtCinemaControls {
+      position:absolute!important;
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(10px + env(safe-area-inset-bottom))!important;
+      transform:translateX(-50%)!important;
+      width:min(470px,calc(100vw - 24px))!important;
+      max-width:calc(100vw - 24px)!important;
+      max-height:none!important;
+      overflow:visible!important;
+      margin:0!important;
+    }
+    #rvtCinemaControls .rvt-player-topline {
+      width:100%!important;
+      justify-content:space-between!important;
+    }
+    #rvtCinemaControls .rvt-player-actions {
+      grid-template-columns:minmax(0,1fr) 36px!important;
+      justify-content:center!important;
+    }
+    #rvtCinemaControls .rvt-player-transport {
+      justify-content:center!important;
+      min-width:0!important;
+    }
+
+    /* Etiquetas da maquete quebram linhas quando necessário, sem sair pelas laterais. */
+    .lbl.sec {
+      max-width:calc(100vw - 20px)!important;
+      white-space:normal!important;
+      gap:4px!important;
+      padding:3px 8px 3px 3px!important;
+      font-size:10px!important;
+      line-height:1.15!important;
+    }
+    .lbl.sec b {
+      flex:0 0 18px!important;
+      width:18px!important;
+      height:18px!important;
+      font-size:10px!important;
+    }
+    .lbl.sec span {
+      min-width:0!important;
+      white-space:normal!important;
+      overflow-wrap:anywhere!important;
+    }
+    .lbl.sec i {
+      flex:0 0 auto!important;
+      white-space:nowrap!important;
+      font-size:8px!important;
+    }
+    .lbl.room {display:none!important;}
+
+    /* Garante que o botão de introdução e o dock fiquem alinhados ao centro. */
+    #rvtCinemaLaunch {
+      left:50%!important;
+      right:auto!important;
+      transform:translateX(-50%)!important;
+      margin:0!important;
+    }
+    #rvtCinemaLaunch.ready:hover {transform:translate(-50%,-1px)!important;}
+  }
+
+  /* Em celulares deitados, o player também fica centralizado sem cobrir o dock. */
+  @media screen and (max-height:560px) and (max-width:900px) and (hover:none) and (pointer:coarse) {
+    #rvtCinemaControls {
+      left:50%!important;
+      right:auto!important;
+      bottom:calc(6px + env(safe-area-inset-bottom))!important;
+      width:min(430px,calc(100vw - 20px))!important;
+      max-width:calc(100vw - 20px)!important;
+      padding:8px 10px!important;
+    }
+    #closeInfo,#infoWrap {display:none!important;}
+  }
+</style>
+
