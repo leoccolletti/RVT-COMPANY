@@ -1131,6 +1131,20 @@ dl{display:grid;grid-template-columns:112px 1fr;gap:7px 10px;margin:0 0 10px;fon
   }
 </style>
 
+
+<style id="rvtScene2CleanPresentation">
+  /* A legenda inferior era redundante com os limites e fornecedores já identificados no mapa. */
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card figcaption.rvt-region-legend{
+    display:none!important;
+  }
+  /* Mantém o título regional e remove o rótulo técnico usado apenas na organização do layout. */
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-head span{
+    display:none!important;
+  }
+  #rvtCinemaExternal[data-visual="intro"] .rvt-region-map-card{
+    padding-bottom:10px!important;
+  }
+</style>
 </head>
 <body class="panel-open">
 <div id="stage"></div><div id="labels"></div>
@@ -3305,9 +3319,12 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
 })();
 </script>
 <style id="rvtCinemaStyles">
-  #rvtCinemaLaunch{position:fixed;right:18px;bottom:94px;z-index:80;border:1px solid #C8A25A;background:#0E1B2A;color:#fff;border-radius:10px;padding:12px 16px;font:800 11px/1.1 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 28px rgba(14,27,42,.22);cursor:pointer}
-  #rvtCinemaLaunch:hover{background:#1b3048;transform:translateY(-1px)}
-  #rvtCinemaLaunch:disabled{opacity:.62;cursor:wait;transform:none}
+  /* O botão só acende depois que a maquete, a identidade visual e as narrações estiverem prontas. */
+  #rvtCinemaLaunch{position:fixed;right:18px;bottom:94px;z-index:80;border:1px solid rgba(200,162,90,.30);background:#263443;color:#8E9AA7;border-radius:10px;padding:12px 16px;font:800 11px/1.1 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:none;cursor:wait;opacity:1;filter:saturate(.58);transition:background .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease,transform .2s ease,filter .28s ease}
+  #rvtCinemaLaunch:disabled{background:#263443;border-color:#435262;color:#8995A2;opacity:1;cursor:wait;transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);filter:saturate(.48)}
+  #rvtCinemaLaunch.ready{background:#C8A25A;border-color:#E0BF79;color:#0E1B2A;cursor:pointer;filter:none;box-shadow:0 8px 26px rgba(14,27,42,.28),0 0 0 1px rgba(200,162,90,.12)}
+  #rvtCinemaLaunch.ready:hover{background:#D7B66F;border-color:#E8CE97;transform:translateY(-1px);box-shadow:0 11px 30px rgba(14,27,42,.32),0 0 0 3px rgba(200,162,90,.14)}
+  #rvtCinemaLaunch:focus-visible{outline:3px solid rgba(200,162,90,.55);outline-offset:3px}
   body.rvt-cinema-mode #brand,body.rvt-cinema-mode #bar,body.rvt-cinema-mode #infoWrap,body.rvt-cinema-mode #closeInfo,body.rvt-cinema-mode #help{display:none!important}
   #rvtCinemaLayer{position:fixed;inset:0;z-index:90;pointer-events:none;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
   #rvtCinemaLayer[hidden]{display:none!important}
@@ -3456,7 +3473,7 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
   }
 </style>
 
-<button id="rvtCinemaLaunch" type="button">▶ Modo cinematográfico</button>
+<button id="rvtCinemaLaunch" type="button" disabled aria-busy="true" title="Aguardando o carregamento da introdução">Introdução</button>
 <div id="rvtCinemaLayer" hidden>
   <div id="rvtCinemaBrand"><img class="rvt-cinema-wordmark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDEiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyMDEgMjQiPjxwYXRoIGQ9Ik0gMjMuMDIgMTguMDAgTCAyMi4wMCAxOC41MCBMIDE4LjAwIDE4LjUwIEwgMTcuMDAgMTguMDYgTCAxMy4wMCAxNC43MiBMIDExLjAwIDEzLjMxIEwgMTAuNTMgMTQuMDAgTCAxMC41MCAxOC4wMCBMIDEwLjAwIDE4LjQ5IEwgOC4wMCAxOC41MCBMIDcuMDAgMTguMzcgTCA2LjY1IDE4LjAwIEwgNi42MyA2LjAwIEwgNy4wMCA1LjQxIEwgOC4wMCA1LjIwIEwgMTQuMDAgNS4yMSBMIDE3LjAwIDUuMzUgTCAxOS4wMCA1LjU2IEwgMjAuMDAgNS45NSBMIDIxLjAwIDYuNTkgTCAyMS40MCA3LjAwIEwgMjEuNzQgOC4wMCBMIDIxLjkwIDkuMDAgTCAyMS43MiAxMC4wMCBMIDIxLjMyIDExLjAwIEwgMjEuMDAgMTEuMzMgTCAxOS4wMCAxMi4zNSBMIDE4LjAwIDEyLjUwIEwgMTcuMDQgMTMuMDAgWiBNIDU3Ljg0IDYuMDAgTCA1Ny4wMCA3LjExIEwgNTIuMDAgNy4xMSBMIDUxLjMzIDguMDAgTCA1MS4zMCAxOC4wMCBMIDUxLjAwIDE4LjMyIEwgNTAuMDAgMTguNTAgTCA0OC4wMCAxOC41MCBMIDQ3LjQ1IDE4LjAwIEwgNDcuNDMgOC4wMCBMIDQ3LjAwIDcuMjIgTCA0Ni4wMCA3LjExIEwgNDEuMDAgNy4xOSBMIDM5LjU3IDkuMDAgTCAzNC40MSAxOC4wMCBMIDM0LjAwIDE4LjQxIEwgMzAuMDAgMTguNDkgTCAyOS40MiAxOC4wMCBMIDI4LjY5IDE3LjAwIEwgMjguMjcgMTYuMDAgTCAyNS43NyAxMi4wMCBMIDI1LjM0IDExLjAwIEwgMjQuNjEgMTAuMDAgTCAyNC4xNyA5LjAwIEwgMjIuODggNy4wMCBMIDIyLjQxIDYuMDAgTCAyMy4wMCA1LjIxIEwgMjYuMDAgNS4yMyBMIDI2Ljc2IDYuMDAgTCAyNy40NiA3LjAwIEwgMjguNTUgOS4wMCBMIDI5LjI2IDEwLjAwIEwgMjkuNjcgMTEuMDAgTCAzMC40MCAxMi4wMCBMIDMwLjg2IDEzLjAwIEwgMzMuMDAgMTYuMTkgTCAzNS4xMCAxMy4wMCBMIDM1LjU4IDEyLjAwIEwgMzYuMzAgMTEuMDAgTCAzNi43MiAxMC4wMCBMIDM3LjQzIDkuMDAgTCAzOS4wMCA2LjI1IEwgNDAuMDAgNS4yMyBMIDU3LjAwIDUuMjAgWiBNIDgyLjc5IDE3LjAwIEwgODIuMDAgMTcuNDggTCA4MC4wMCAxOC4xNyBMIDc5LjAwIDE4LjM3IEwgNzcuMDAgMTguNDkgTCA3NS4wMCAxOC40NiBMIDczLjAwIDE4LjE5IEwgNzEuMDAgMTcuNTAgTCA2OS4wMCAxNi4zNiBMIDY3Ljc2IDE1LjAwIEwgNjcuMDcgMTMuMDAgTCA2Ni44OCAxMi4wMCBMIDY2Ljk3IDExLjAwIEwgNjcuNTcgOS4wMCBMIDY4LjM4IDguMDAgTCA3MC4wMCA2LjU4IEwgNzIuMDAgNS42OCBMIDc1LjAwIDUuMjggTCA3Ny4wMCA1LjIyIEwgODEuMDAgNS43MCBMIDgzLjA2IDcuMDAgTCA4MS44NiA4LjAwIEwgODEuMDAgOC40MyBMIDgwLjAwIDcuNzIgTCA3Ny4wMCA3LjE0IEwgNzUuMDAgNy4yNSBMIDczLjAwIDcuNjggTCA3MS41MyA5LjAwIEwgNzEuMDAgMTAuMTUgTCA3MC43MiAxMS4wMCBMIDcwLjc5IDEzLjAwIEwgNzEuNzcgMTUuMDAgTCA3NC4wMCAxNi4zMyBMIDc2LjAwIDE2LjUyIEwgNzguMDAgMTYuNDcgTCA3OS4wMCAxNi4zMSBMIDgxLjAwIDE1LjMzIEwgODIuMDAgMTUuNjEgTCA4Mi40OCAxNi4wMCBaIE0gMTAyLjg1IDEzLjAwIEwgMTAyLjAwIDEzLjU3IEwgMTAxLjQxIDE1LjAwIEwgMTAwLjAwIDE2LjQ3IEwgOTkuMDAgMTcuMTYgTCA5Ni4wMCAxOC4yNSBMIDk0LjAwIDE4LjQ3IEwgOTEuMDAgMTguNDUgTCA4OS4wMCAxOC4xMCBMIDg3LjAwIDE3LjQyIEwgODUuMDAgMTYuMDcgTCA4My41NSAxNC4wMCBMIDgzLjI5IDEyLjAwIEwgODMuNDggMTAuMDAgTCA4My44MiA5LjAwIEwgODQuNTYgOC4wMCBMIDg2LjAwIDYuNzIgTCA4Ny4wMCA2LjM0IEwgODguMDAgNS43NyBMIDg5LjAwIDUuNTMgTCA5Mi4wMCA1LjIzIEwgOTUuMDAgNS4zNiBMIDk3LjAwIDUuNjMgTCA5OS4wMCA2LjUxIEwgMTAwLjgxIDguMDAgTCAxMDEuNTUgOS4wMCBMIDEwMi4wMCA5Ljk4IEwgMTAyLjY5IDExLjAwIFogTSAxMjMuNTggMTguMDAgTCAxMjMuMDAgMTguNTAgTCAxMjEuMDAgMTguNTAgTCAxMjAuMDAgMTguMjMgTCAxMTkuNzggMTguMDAgTCAxMTkuNTMgMTAuMDAgTCAxMTkuMDAgOS4wMCBMIDExNC4wMCAxNy44MyBMIDExMy4wMCAxOC41MCBMIDExMS4wMCAxOC40OSBMIDExMC40MyAxOC4wMCBMIDEwOS43NyAxNy4wMCBMIDEwOS4zOCAxNi4wMCBMIDEwOC43MCAxNS4wMCBMIDEwOC4zNCAxNC4wMCBMIDEwNy42NSAxMy4wMCBMIDEwNy4yOSAxMi4wMCBMIDEwNi42MSAxMS4wMCBMIDEwNi4yMyAxMC4wMCBMIDEwNi4wMCA5LjcwIEwgMTA1LjI4IDEwLjAwIEwgMTA1LjA1IDExLjAwIEwgMTA0LjcwIDE4LjAwIEwgMTA0LjAwIDE4LjUwIEwgMTAzLjAwIDE4LjE3IEwgMTAyLjgzIDE4LjAwIEwgMTAzLjMzIDYuMDAgTCAxMDQuMDAgNS4yMCBMIDEwNy4wMCA1LjIwIEwgMTA4LjAwIDUuNDYgTCAxMDguNDMgNi4wMCBMIDEwOC44MyA3LjAwIEwgMTA5LjQ2IDguMDAgTCAxMTIuNTUgMTQuMDAgTCAxMTMuMDAgMTQuNjQgTCAxMTQuMDAgMTMuOTEgTCAxMTUuMTQgMTIuMDAgTCAxMTUuNTkgMTEuMDAgTCAxMTYuMzAgMTAuMDAgTCAxMTYuNjkgOS4wMCBMIDExNy40MCA4LjAwIEwgMTE3LjgzIDcuMDAgTCAxMTkuMDAgNS4zNyBMIDEyMC4wMCA1LjIwIEwgMTIyLjAwIDUuMjAgTCAxMjMuMDAgNS40MSBMIDEyMy4zOCA2LjAwIFogTSAxNzQuNzYgMTguMDAgTCAxNzQuMDAgMTguNTAgTCAxNzEuMDAgMTguNTAgTCAxNzAuMTYgMTguMDAgTCAxNjAuMDAgOC43MyBMIDE1OS43NCA5LjAwIEwgMTU5LjU2IDEwLjAwIEwgMTU5LjU1IDE4LjAwIEwgMTU5LjAwIDE4LjUwIEwgMTU3LjAwIDE4LjI2IEwgMTU2LjAwIDE4LjUwIEwgMTUzLjAwIDE4LjQxIEwgMTUyLjU5IDE4LjAwIEwgMTUxLjAwIDE1LjI4IEwgMTUwLjAwIDE0LjYyIEwgMTQzLjAwIDE0LjYyIEwgMTQyLjAwIDE0LjgxIEwgMTQwLjAwIDE4LjA5IEwgMTM5LjAwIDE4LjUwIEwgMTM4LjAwIDE4LjMyIEwgMTM3LjY5IDE4LjAwIEwgMTM4LjM5IDE3LjAwIEwgMTM4Ljg1IDE2LjAwIEwgMTQwLjEzIDE0LjAwIEwgMTQwLjYwIDEzLjAwIEwgMTQxLjMyIDEyLjAwIEwgMTQxLjY4IDExLjAwIEwgMTQxLjAwIDEwLjE3IEwgMTQwLjUyIDExLjAwIEwgMTQwLjAwIDExLjUwIEwgMTM5LjAwIDEyLjA3IEwgMTM4LjAwIDEyLjQyIEwgMTM1LjAwIDEyLjY0IEwgMTMwLjAwIDEyLjY5IEwgMTI5LjEwIDEzLjAwIEwgMTI4Ljc3IDE0LjAwIEwgMTI4Ljc1IDE4LjAwIEwgMTI4LjAwIDE4LjUwIEwgMTI2LjAwIDE4LjUwIEwgMTI1LjA3IDE4LjAwIEwgMTI1LjA2IDYuMDAgTCAxMjYuMDAgNS4yMCBMIDEzNS4wMCA1LjI3IEwgMTM4LjAwIDUuNTIgTCAxMzkuMDAgNS43OCBMIDE0MC4wMCA2LjQ0IEwgMTQwLjU3IDcuMDAgTCAxNDEuMTggOC4wMCBMIDE0MS4zMSA5LjAwIEwgMTQxLjE3IDEwLjAwIEwgMTQyLjAwIDEwLjY4IEwgMTQ0LjI1IDcuMDAgTCAxNDQuNjYgNi4wMCBMIDE0NS4wMCA1LjYwIEwgMTQ2LjAwIDUuMjAgTCAxNDkuMDAgNS4yMCBMIDE1MC4wMCA1LjY2IEwgMTUwLjI5IDYuMDAgTCAxNTAuNzAgNy4wMCBMIDE1MS40MiA4LjAwIEwgMTUxLjkxIDkuMDAgTCAxNTMuMTkgMTEuMDAgTCAxNTMuNjMgMTIuMDAgTCAxNTQuMzYgMTMuMDAgTCAxNTQuNzkgMTQuMDAgTCAxNTcuMDAgMTcuNjkgTCAxNTcuNTMgMTcuMDAgTCAxNTcuNjEgMTYuMDAgTCAxNTcuNjEgNi4wMCBMIDE1OC4wMCA1LjM4IEwgMTU5LjAwIDUuMjAgTCAxNjEuMDAgNS4yMCBMIDE2Mi4wMCA1LjM5IEwgMTcyLjAwIDE0LjUzIEwgMTcyLjg1IDE0LjAwIEwgMTcyLjg4IDYuMDAgTCAxNzMuMDAgNS44MSBMIDE3NC4wMCA1LjIwIEwgMTc0Ljg0IDYuMDAgWiBNIDE5Mi43NiA2LjAwIEwgMTg2LjM1IDEzLjAwIEwgMTg1LjkxIDE0LjAwIEwgMTg1Ljg4IDE4LjAwIEwgMTg1LjAwIDE4LjUwIEwgMTgzLjAwIDE4LjUwIEwgMTgyLjIyIDE4LjAwIEwgMTgyLjE5IDE0LjAwIEwgMTgxLjc0IDEzLjAwIEwgMTc5LjI2IDEwLjAwIEwgMTc2LjAwIDYuNDIgTCAxNzUuMjQgNi4wMCBMIDE3Ni4wMCA1LjMxIEwgMTc5LjAwIDUuMjAgTCAxODAuMDAgNS4zNCBMIDE4NS4wMCAxMC43MSBMIDE4Ni4wMCAxMC41NCBMIDE5MS4wMCA1LjQxIEwgMTkyLjAwIDUuMjEgWiBNIDE4LjE4IDkuMDAgTCAxNy43NCA4LjAwIEwgMTcuMDAgNy40NSBMIDE1LjAwIDcuMTcgTCAxMS4wMCA3LjE1IEwgMTAuNTIgOC4wMCBMIDEwLjUxIDEwLjAwIEwgMTEuMDAgMTAuNzMgTCAxNi4wMCAxMC42NSBMIDE3LjAwIDEwLjUwIEwgMTcuNjggMTAuMDAgWiBNIDk4LjAxIDE0LjAwIEwgOTguMzkgMTMuMDAgTCA5OC40MyAxMS4wMCBMIDk4LjIzIDEwLjAwIEwgOTcuNTkgOS4wMCBMIDk3LjAwIDguMzYgTCA5Ni4wMCA3LjYxIEwgOTMuMDAgNy4xMyBMIDkxLjAwIDcuMjkgTCA5MC4wMCA3LjQ4IEwgODkuMDAgNy44NCBMIDg3LjczIDkuMDAgTCA4Ny4xNCAxMS4wMCBMIDg3LjA2IDEyLjAwIEwgODcuNDcgMTQuMDAgTCA4OC4xOCAxNS4wMCBMIDkwLjAwIDE2LjI1IEwgOTIuMDAgMTYuNTEgTCA5NS4wMCAxNi4zOCBMIDk3LjAwIDE1LjM4IEwgOTcuMzkgMTUuMDAgWiBNIDEzNy40NCA5LjAwIEwgMTM3LjE3IDguMDAgTCAxMzYuMDAgNy4zOSBMIDEzNC4wMCA3LjE1IEwgMTMwLjAwIDcuMTEgTCAxMjkuMDAgNy42MSBMIDEyOC43OCA4LjAwIEwgMTI4Ljc3IDEwLjAwIEwgMTI5LjAwIDEwLjM2IEwgMTMwLjAwIDEwLjc3IEwgMTM1LjAwIDEwLjY4IEwgMTM2LjAwIDEwLjU1IEwgMTM3LjAwIDEwLjA1IFogTSAxNDkuMTUgMTIuMDAgTCAxNDcuMDAgOC4zOCBMIDE0Ni4wMCA3LjgxIEwgMTQ1LjM5IDkuMDAgTCAxNDQuNjcgMTAuMDAgTCAxNDQuMjUgMTEuMDAgTCAxNDMuNTYgMTIuMDAgTCAxNDQuMDAgMTIuNTkgTCAxNDguMDAgMTIuNjYgTCAxNDkuMDAgMTIuMjQgWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+" alt="RVT COMPANY" /><small>PRECISÃO QUE VOA.</small></div>
   <div id="rvtCinemaCaption"><span class="kicker" id="rvtCinemaKicker">APRESENTAÇÃO INSTITUCIONAL</span><strong id="rvtCinemaTitle">Uma nova visão para a indústria aeronáutica.</strong><span id="rvtCinemaSub">Estrutura planejada, processos integrados e controle de qualidade.</span></div>
@@ -3746,27 +3763,27 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
   // A linha do tempo abaixo replica os intervalos do roteiro promocional do usuário.
   // As duas cenas externas iniciais usam imagens ilustrativas incorporadas ao próprio HTML.
   const steps = [
-    {id:'opening-external',scene:'01 / RVT COMPANY',title:'Bem-vindos à RVT Company',sub:'Precisão que voa.',duration:4780,action:()=>view('iso',true),external:{image:'intro',stage:'opening',kicker:'APRESENTAÇÃO INSTITUCIONAL',title:'Bem-vindos à RVT Company',sub:'Fábrica de rebites aeronáuticos · Precisão que voa.'}},
-    {id:'market-external',scene:'02 / ESTUDO LOCACIONAL',title:'São José dos Campos · SP',sub:'Vale do Paraíba · Interior de São Paulo.',duration:8710,action:()=>{},external:{image:'intro',stage:'location',kicker:'LOCALIZAÇÃO',title:'São José dos Campos · SP',sub:'Vale do Paraíba · Interior de São Paulo.'}},
-    {id:'factory-reveal',scene:'03 / APRESENTAÇÃO DA FÁBRICA',title:'RVT Company · 1.920 m²',sub:'1.920 m² · fluxo produtivo em U pelo método SLP.',duration:4000,action:()=>view('iso',true)},
-    {id:'factory-layout',scene:'03 / APRESENTAÇÃO DA FÁBRICA',title:'Layout industrial · fluxo em U',sub:'Galpão de 48 × 40 m · duas zonas ambientais · fluxo em U.',duration:4000,action:()=>view('top',false)},
+    {id:'opening-external',scene:'APRESENTAÇÃO',title:'Bem-vindos à RVT Company',sub:'Precisão que voa.',duration:4780,action:()=>view('iso',true),external:{image:'intro',stage:'opening',kicker:'APRESENTAÇÃO INSTITUCIONAL',title:'Bem-vindos à RVT Company',sub:'Fábrica de rebites aeronáuticos · Precisão que voa.'}},
+    {id:'market-external',scene:'LOCALIZAÇÃO',title:'São José dos Campos · SP',sub:'Vale do Paraíba · Interior de São Paulo.',duration:8710,action:()=>{},external:{image:'intro',stage:'location',kicker:'LOCALIZAÇÃO',title:'São José dos Campos · SP',sub:'Vale do Paraíba · Interior de São Paulo.'}},
+    {id:'factory-reveal',scene:'A FÁBRICA',title:'RVT Company · 1.920 m²',sub:'1.920 m² · fluxo produtivo em U pelo método SLP.',duration:4000,action:()=>view('iso',true)},
+    {id:'factory-layout',scene:'A FÁBRICA',title:'Layout industrial · fluxo em U',sub:'Galpão de 48 × 40 m · duas zonas ambientais · fluxo em U.',duration:4000,action:()=>view('top',false)},
     // TAKE 4 · 20–28 s: manter o enquadramento nas duas linhas enquanto a locução fala da capacidade.
     // Não fazer close em cada máquina: a narração não cita os modelos individuais nem a lavagem.
-    {id:'production-lines',scene:'04 / PRODUÇÃO',title:'Duas linhas de conformação a frio',sub:'Duas linhas paralelas trabalhando no mesmo fluxo produtivo.',duration:4000,action:()=>view('C',true,0.14)},
-    {id:'production-capacity',scene:'04 / PRODUÇÃO',title:'20 milhões de rebites por ano',sub:'Capacidade anual projetada da RVT Company.',duration:4000,action:()=>{}},
+    {id:'production-lines',scene:'PRODUÇÃO',title:'Duas linhas de conformação a frio',sub:'Duas linhas paralelas trabalhando no mesmo fluxo produtivo.',duration:4000,action:()=>view('C',true,0.14)},
+    {id:'production-capacity',scene:'PRODUÇÃO',title:'20 milhões de rebites por ano',sub:'Capacidade anual projetada da RVT Company.',duration:4000,action:()=>{}},
 
     // TAKE 5 · 28–37 s: quatro falas curtas, cada uma com seu enquadramento dedicado.
-    {id:'quality-vision',scene:'05 / TECNOLOGIA E QUALIDADE',title:'Inspeção por visão computacional',sub:'Aproximação da estação de inspeção óptica final.',duration:2504,action:()=>focus('IF-01',480)},
-    {id:'quality-metrology',scene:'05 / TECNOLOGIA E QUALIDADE',title:'Controle metrológico',sub:'Aproximação dos instrumentos de medição dimensional.',duration:1926,action:()=>focus('MT-01',430)},
-    {id:'quality-traceability',scene:'05 / TECNOLOGIA E QUALIDADE',title:'Rastreabilidade por QR Code',sub:'A câmera acompanha a identificação e a leitura do QR Code.',duration:1484,action:()=>focus('QR-01',300)},
-    {id:'quality-overview',scene:'05 / TECNOLOGIA E QUALIDADE',title:'Visão geral do setor de inspeção',sub:'A câmera se afasta para mostrar o conjunto de inspeção, metrologia e embalagem.',duration:4086,action:()=>view('I',true,0.14)},
+    {id:'quality-vision',scene:'QUALIDADE',title:'Inspeção por visão computacional',sub:'Aproximação da estação de inspeção óptica final.',duration:2504,action:()=>focus('IF-01',480)},
+    {id:'quality-metrology',scene:'QUALIDADE',title:'Controle metrológico',sub:'Aproximação dos instrumentos de medição dimensional.',duration:1926,action:()=>focus('MT-01',430)},
+    {id:'quality-traceability',scene:'QUALIDADE',title:'Rastreabilidade por QR Code',sub:'A câmera acompanha a identificação e a leitura do QR Code.',duration:1484,action:()=>focus('QR-01',300)},
+    {id:'quality-overview',scene:'QUALIDADE',title:'Visão geral do setor de inspeção',sub:'A câmera se afasta para mostrar o conjunto de inspeção, metrologia e embalagem.',duration:4086,action:()=>view('I',true,0.14)},
 
     // TAKE 6 · 37–44 s: seguir o percurso narrado: tratamento externo → inspeção/embalagem → expedição.
-    {id:'logistics-treatments',scene:'06 / LOGÍSTICA',title:'Tratamentos terceirizados',sub:'Envio e retorno dos lotes para tratamentos térmicos e superficiais.',duration:2400,action:()=>view('T',false)},
-    {id:'logistics-return-inspection',scene:'06 / LOGÍSTICA',title:'Inspeção final e embalagem',sub:'Conferência dos lotes que retornam dos tratamentos externos.',duration:2300,action:()=>view('I',false)},
-    {id:'logistics-shipping',scene:'06 / LOGÍSTICA',title:'Armazenamento e expedição',sub:'Produtos aprovados preparados para envio ao cliente.',duration:2300,action:()=>{resetShipmentTruck();view('F',false);}},
-    {id:'financials',scene:'07 / VIABILIDADE FINANCEIRA',title:'Indicadores do cenário-base.',sub:'Projeções preliminares · análise econômico-financeira.',duration:10000,action:()=>{view('iso',true,0.22);showFinance(true);}},
-    {id:'closing',scene:'08 / ENCERRAMENTO',title:'RVT COMPANY',sub:'Precisão que voa. · Venha decolar com a gente.',duration:6000,action:()=>{showFinance(false);showExternal(false);view('iso',true,0.42);}}
+    {id:'logistics-treatments',scene:'LOGÍSTICA',title:'Tratamentos terceirizados',sub:'Envio e retorno dos lotes para tratamentos térmicos e superficiais.',duration:2400,action:()=>view('T',false)},
+    {id:'logistics-return-inspection',scene:'LOGÍSTICA',title:'Inspeção final e embalagem',sub:'Conferência dos lotes que retornam dos tratamentos externos.',duration:2300,action:()=>view('I',false)},
+    {id:'logistics-shipping',scene:'LOGÍSTICA',title:'Armazenamento e expedição',sub:'Produtos aprovados preparados para envio ao cliente.',duration:2300,action:()=>{resetShipmentTruck();view('F',false);}},
+    {id:'financials',scene:'VIABILIDADE ECONÔMICA',title:'Indicadores do cenário-base.',sub:'Projeções preliminares · análise econômico-financeira.',duration:10000,action:()=>{view('iso',true,0.22);showFinance(true);}},
+    {id:'closing',scene:'ENCERRAMENTO',title:'RVT COMPANY',sub:'Precisão que voa. · Venha decolar com a gente.',duration:6000,action:()=>{showFinance(false);showExternal(false);view('iso',true,0.42);}}
   ];
   let totalMs = 65000;
   function configureTimeline() {
@@ -4000,23 +4017,67 @@ if (typeof module !== 'undefined') module.exports = { buildFactory };
     else if(e.key.toLowerCase()==='h'){e.preventDefault();displayControls(clean);}
   });
   window.RVT_CINEMA={enter,exit,startSequence,pauseResume,playIndividual,replayCurrent,get active(){return active;},get running(){return running;},get paused(){return paused;},get durationSeconds(){return totalMs/1000;},get timeline(){return steps.map(s=>({id:s.id,start:formatTime(s.startMs),end:formatTime(s.endMs)}));},get audioCount(){return narrationPlayers.length;}};
+  // O botão permanece escuro enquanto a introdução prepara imagem, logos e metadados de áudio.
   btnLaunch.disabled = true;
-  btnLaunch.textContent = 'Carregando narração…';
+  btnLaunch.classList.remove('ready');
+  btnLaunch.setAttribute('aria-busy','true');
+  btnLaunch.textContent = 'Introdução';
+  btnLaunch.title = 'Aguarde o carregamento da introdução';
   btnStart.disabled = true;
-  narrationMetadataReady.then(() => {
-    const valid = narrationPlayers.every(audio => audio.readyState >= 1 && Number.isFinite(audio.duration) && audio.duration > 0);
-    if (!valid) {
-      setStatus('Não foi possível preparar um dos áudios. Reabra o HTML no Chrome.');
-      btnLaunch.textContent = 'Áudio indisponível';
+
+  function waitForImageDecode(img){
+    return new Promise(resolve => {
+      const finish = async ok => {
+        if (!ok || !img.naturalWidth) return resolve(false);
+        if (typeof img.decode === 'function') {
+          try { await img.decode(); } catch (_) { /* imagem já carregada; segue com o estado natural */ }
+        }
+        resolve(img.naturalWidth > 0);
+      };
+      if (img.complete) return finish(img.naturalWidth > 0);
+      img.addEventListener('load', () => finish(true), {once:true});
+      img.addEventListener('error', () => finish(false), {once:true});
+    });
+  }
+
+  const introLogoImages = Array.from(document.querySelectorAll('#rvtCinemaLayer img[src]'));
+  const introLogosReady = Promise.all(introLogoImages.map(waitForImageDecode));
+  const introPhotoReady = new Promise(resolve => {
+    const preload = new Image();
+    preload.onload = async () => {
+      if (typeof preload.decode === 'function') { try { await preload.decode(); } catch (_) {} }
+      resolve(preload.naturalWidth > 0);
+    };
+    preload.onerror = () => resolve(false);
+    preload.src = externalVisuals.opening;
+    if (preload.complete && preload.naturalWidth > 0) resolve(true);
+  });
+
+  Promise.all([narrationMetadataReady, introLogosReady, introPhotoReady]).then(results => {
+    const audioValid = narrationPlayers.every(audio => audio.readyState >= 1 && Number.isFinite(audio.duration) && audio.duration > 0);
+    const visualsValid = results[1].every(Boolean) && results[2] === true;
+    if (!audioValid || !visualsValid) {
+      setStatus(!audioValid ? 'Não foi possível preparar uma das narrações.' : 'Não foi possível preparar uma das imagens da introdução.');
+      btnLaunch.textContent = 'Introdução indisponível';
+      btnLaunch.title = 'Falha no carregamento. Recarregue a página para tentar novamente.';
+      btnLaunch.setAttribute('aria-busy','false');
       return;
     }
     configureTimeline();
     narrationReady = true;
     btnLaunch.disabled = false;
-    btnLaunch.textContent = '▶ Modo cinematográfico + narração';
+    btnLaunch.classList.add('ready');
+    btnLaunch.setAttribute('aria-busy','false');
+    btnLaunch.textContent = '▶ Introdução';
+    btnLaunch.title = 'Iniciar a apresentação cinematográfica da RVT Company';
     btnStart.disabled = false;
     btnStart.textContent = '▶ Iniciar vídeo com narração';
-    if (active && !running) setStatus('8 faixas de narração carregadas · pronto para apresentar');
+    if (active && !running) setStatus('Introdução carregada · pronto para apresentar');
+  }).catch(() => {
+    setStatus('Falha ao carregar a introdução. Recarregue a página para tentar novamente.');
+    btnLaunch.textContent = 'Introdução indisponível';
+    btnLaunch.title = 'Falha no carregamento. Recarregue a página para tentar novamente.';
+    btnLaunch.setAttribute('aria-busy','false');
   });
 })();
 </script>
